@@ -28,6 +28,7 @@
 - Réussi — Liens : Instagram et YouTube en inspiration, puis dans une recette
 - Réussi — Ingrédients libres : texte gardé tel quel, produits inconnus dans les courses puis en stock ; nom seul accepté
 - Réussi — Cuisine : un seul mur, recherche « pasta » et « couscous », à classer, onglets
+- Réussi — Compagnon : se présente, guide, allège la journée, se renomme et se masque ; quatre onglets et un seul +
 - Réussi — Notifications refusées : les rappels restent dans la cloche
 - Réussi — 45 écrans à 375 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
 - Réussi — 45 écrans à 390 px : aucun débordement, cibles d’au moins 44 px, boutons nommés

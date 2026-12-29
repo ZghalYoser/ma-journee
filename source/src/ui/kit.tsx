@@ -1,3 +1,4 @@
+import { CompagnonBtn } from './Compagnon.tsx';
 import { useEffect, useId, useRef, useState, type CSSProperties, type InputHTMLAttributes, type ReactNode } from 'react';
 import { back, go, useRoute } from '../lib/router.ts';
 import { clearToast, deletePhoto, DEMO, getState, photoUrl, remove, retry, save, toast, uploadPhoto, useRows, useStore } from '../lib/store.ts';
@@ -25,7 +26,7 @@ export function Fav({ type, id, label }: { type: string; id: string; label: stri
 export function Screen({ title, sub, parent = '/', right, children, noBack, className }: { title: string; sub?: ReactNode; parent?: string; right?: ReactNode; children: ReactNode; noBack?: boolean; className?: string }) {
   const h = useRef<HTMLHeadingElement>(null), { path } = useRoute();
   useEffect(() => { document.title = `${title} · Dear Me`; h.current?.focus({ preventScroll: true }); scrollTo(0, 0); }, [path.split('?')[0]]);
-  return <main className={cx('screen', className)}><header className="top"><div className="side">{!noBack && <IconBtn n="retour" label="Retour" onClick={() => back(parent)} />}</div><div className="ttl"><h1 ref={h} tabIndex={-1}>{title}</h1>{sub && <p>{sub}</p>}</div><div className="side end">{right}</div></header><Status />{children}</main>;
+  return <main className={cx('screen', className)}><header className="top"><div className="side">{noBack ? <CompagnonBtn /> : <IconBtn n="retour" label="Retour" onClick={() => back(parent)} />}</div><div className="ttl"><h1 ref={h} tabIndex={-1}>{title}</h1>{sub && <p>{sub}</p>}</div><div className="side end">{right}</div></header><Status />{children}</main>;
 }
 export function Status() {
   const s = useStore(); if (DEMO) return null;
@@ -59,5 +60,3 @@ export function PhotoCard({ src, label, onClick, tag, className, action }: { src
 export function Dish({ src, label, onClick, badge }: { src: string; label: string; onClick: () => void; badge?: 'ok' | 'panier' }) { return <button type="button" className="dish" onClick={onClick}><Photo src={src} />{badge && <i className={cx('badge', badge)} role="img" aria-label={badge === 'ok' ? 'Tout est en stock' : 'À compléter'}><Icon n={badge === 'ok' ? 'check' : 'panier'} size={18} /></i>}<span>{label}</span></button>; }
 export const Logo = ({ big }: { big?: boolean }) => <span className={cx('logo', big && 'big')} role="img" aria-label="Dear Me">Dear Me<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.500 20.500C7 16.500 3 13 3 8.800 3 6 5 4.200 7.300 4.200c2 0 3.600 1.200 4.700 3.300 1-2.300 2.900-3.700 5-3.500 2.400.2 4 2.200 3.700 4.900-.4 4-4 7.600-8.200 11.600Z" fill="none" stroke="currentColor" strokeWidth="1.600" strokeLinecap="round" strokeLinejoin="round" /></svg></span>;
 export function Toast() { const t = useStore().toast; return <div className="toasts" aria-live="polite">{t && <div key={t.n} className="toast"><span>{t.text}</span>{t.undo && <button onClick={() => { t.undo!(); clearToast(); }}>Annuler</button>}</div>}</div>; }
-const TABS = [['', 'Accueil', 'maison'], ['rituels', 'Rituels', 'lotus'], ['cuisine', 'Cuisine', 'toque'], ['planning', 'Planning', 'calendrier'], ['jardin', 'Jardin', 'pousse']] as const;
-export function Tabs() { const { parts, path } = useRoute(), cur = TABS.some((t) => t[0] === parts[0]) ? parts[0] : parts.length ? null : ''; return <nav className="tabs" aria-label="Navigation principale">{TABS.map(([p, l, i]) => <button key={p} type="button" aria-current={cur === p ? 'page' : undefined} onClick={() => (path === '/' + p ? scrollTo({ top: 0 }) : go('/' + p))}><Icon n={i} size={25} /><span>{l}</span></button>)}</nav>; }

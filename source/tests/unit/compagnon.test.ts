@@ -1,0 +1,10 @@
+import { expect, test } from 'vitest';
+import { motDuMoment, salut, type Etat } from '../../src/lib/compagnon.ts';
+const E: Etat = { min: 600, date: '2026-12-29', dort: false, travail: null, repos: false, sortDeNuit: false, horaire: true, prochain: null, faits: 0, demainTravail: false, tenuePrete: false, tenueChoisie: false, todo: 0 };
+const P = { t: 'Pilates doux', min: 630, r: '/rituels/sport' };
+test('le sommeil et la sortie de nuit passent avant tout, sans rien proposer', () => { for (const x of [{ dort: true }, { sortDeNuit: true }]) { const m = motDuMoment({ ...E, prochain: P, todo: 3, horaire: false, ...x }); expect(m.h).toBe('dort'); expect(m.a).toBeUndefined(); } });
+test('horaire inconnu : il le demande, il ne parle pas de repos', () => { const m = motDuMoment({ ...E, horaire: false }); expect(m.a?.r).toBe('/planning/shift?d=2026-12-29'); expect(m.t).not.toMatch(/repos/i); });
+test('au travail, y compris de nuit', () => { expect(motDuMoment({ ...E, min: 1400, travail: { a: 1260, b: 1740 }, prochain: P }).t).toContain('jusqu’à 5 h'); });
+test('prochain geste, puis checklists, puis temps libre', () => { expect(motDuMoment({ ...E, prochain: P, faits: 2 })).toMatchObject({ t: 'Déjà 2 choses de faites, bravo. À 10 h 30 : Pilates doux.', a: { r: '/rituels/sport' } }); expect(motDuMoment({ ...E, todo: 1 }).t).toContain('1 chose '); expect(motDuMoment(E).t).toContain('Ce temps est à toi'); });
+test('tenue seulement le soir, si elle est possible et pas déjà choisie', () => { const x = { ...E, min: 1140, demainTravail: true, tenuePrete: true }; expect(motDuMoment(x).a?.r).toBe('/rituels/elegance'); expect(motDuMoment({ ...x, tenueChoisie: true }).a).toBeUndefined(); expect(motDuMoment({ ...x, min: 700 }).a).toBeUndefined(); });
+test('salutation', () => { expect(salut(600, 'Yossra')).toBe('Coucou Yossra.'); expect(salut(1200, '')).toBe('Bonsoir.'); });
