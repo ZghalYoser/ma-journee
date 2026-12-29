@@ -17,6 +17,7 @@
 - Réussi — Journée : passer, déplacer, changer de shift sans perdre ses choix
 - Réussi — Checklists : créer, cocher, quotidienne remise à zéro le lendemain
 - Réussi — Séance visage : comptée en beauté, sans valider le sport du jour
+- Réussi — Motivation : raison personnelle, envie de la semaine, fiche « Comment faire »
 - Réussi — Hors connexion : jamais annoncé comme enregistré, envoyé au retour du réseau
 - Réussi — Douaa : sens arabe, sélection, textes longs et contraste
 - Réussi — Jardin : fleur acquise, déplacée, retrouvée après reconnexion
@@ -24,8 +25,8 @@
 - Réussi — Tenue : météo du lieu et de l’heure de départ ; indisponibilité annoncée
 - Réussi — Recette personnelle avec photo privée
 - Réussi — Notifications refusées : les rappels restent dans la cloche
-- Réussi — 42 écrans à 375 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
-- Réussi — 42 écrans à 390 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
+- Réussi — 43 écrans à 375 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
+- Réussi — 43 écrans à 390 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
 - Réussi — Texte agrandi à 150 % : aucun débordement horizontal
 - Réussi — PWA : service worker actif, app ouverte sans réseau, manifeste valide
 - Réussi — Export puis effacement complet des données
