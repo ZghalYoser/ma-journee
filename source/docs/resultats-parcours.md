@@ -27,9 +27,10 @@
 - Réussi — Mes photos : aucune image d’origine en cuisine, photo d’une recette, inspirations, recette créée depuis une inspiration
 - Réussi — Liens : Instagram et YouTube en inspiration, puis dans une recette
 - Réussi — Ingrédients libres : texte gardé tel quel, produits inconnus dans les courses puis en stock ; nom seul accepté
+- Réussi — Cuisine : un seul mur, recherche « pasta » et « couscous », à classer, onglets
 - Réussi — Notifications refusées : les rappels restent dans la cloche
-- Réussi — 46 écrans à 375 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
-- Réussi — 46 écrans à 390 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
+- Réussi — 45 écrans à 375 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
+- Réussi — 45 écrans à 390 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
 - Réussi — Texte agrandi à 150 % : aucun débordement horizontal
 - Réussi — PWA : service worker actif, app ouverte sans réseau, manifeste valide
 - Réussi — Export puis effacement complet des données
