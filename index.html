@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ma journée</title>
+<meta name="theme-color" content="#FFF6F9">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-title" content="Ma journée">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root { --fond:#FFF6F9; --pale:#FCDDE8; --rose:#CF2E6C; --vif:#F27BA5; --encre:#43142B; --doux:#84586B; --trait:#F6E2EA; --rond:ui-rounded, "SF Pro Rounded", -apple-system, "Segoe UI", sans-serif; }
+  * { box-sizing:border-box; margin:0; }
+  [hidden] { display:none !important; }
+  body { font:17px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--fond); color:var(--encre); -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; }
+  button, input { font:inherit; color:inherit; }
+  input { -webkit-user-select:text; user-select:text; }
+  button { border:0; background:none; cursor:pointer; touch-action:manipulation; }
+  :focus-visible { outline:3px solid var(--encre); outline-offset:2px; }
+  h1, h2, .chiffre, .grand { font-family:var(--rond); letter-spacing:-.02em; }
+  main { max-width:560px; margin:0 auto; padding:calc(env(safe-area-inset-top) + 22px) 20px calc(env(safe-area-inset-bottom) + 112px); }
+  h1 { font-size:32px; line-height:1.15; font-weight:700; }
+  .sous { color:var(--doux); margin-top:2px; }
+  .sous::first-letter { text-transform:uppercase; }
+  h2 { font-size:21px; margin:28px 0 10px; }
+
+  .semaine { display:grid; grid-template-columns:repeat(7,1fr); margin:20px 0; text-align:center; font-size:14px; color:var(--doux); }
+  .semaine svg { display:block; width:40px; height:40px; margin:5px auto 0; }
+  .semaine circle { fill:none; stroke-width:3.5; }
+  .semaine text { font-size:14px; font-weight:600; fill:var(--encre); text-anchor:middle; }
+  .semaine .auj { color:var(--rose); font-weight:700; }
+  .semaine .auj text { fill:var(--rose); font-weight:700; }
+
+  .horizon { position:relative; height:190px; border-radius:28px; overflow:hidden; background:var(--pale); }
+  .horizon svg { position:absolute; inset:0; width:100%; height:100%; }
+  #soleil { transition:transform .7s cubic-bezier(.2,.8,.3,1); }
+  .horizon div { position:relative; padding:20px 22px; }
+  .grand { font-size:42px; font-weight:700; line-height:1; }
+  .horizon p + p { margin-top:6px; max-width:9.5em; }
+
+  .segments { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; background:var(--pale); border-radius:14px; padding:3px; }
+  .segments button { padding:11px 2px; border-radius:11px; font-size:15px; font-weight:600; }
+  .segments button[aria-pressed=true] { background:#fff; color:var(--rose); }
+
+  .suite { display:flex; align-items:center; gap:14px; background:var(--rose); color:#fff; border-radius:22px; padding:18px 18px 18px 20px; }
+  .suite div { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .suite strong { display:block; font-size:19px; }
+  .suite button { flex:none; background:#fff; color:var(--rose); font-weight:700; border-radius:99px; padding:12px 20px; }
+
+  .liste { list-style:none; padding:0 16px; background:#fff; border-radius:20px; }
+  li { border-top:1px solid var(--trait); }
+  li:first-child { border-top:0; }
+  .partie { width:100%; display:flex; align-items:center; gap:14px; padding:14px 0; text-align:left; }
+  .partie svg, nav svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+  .partie svg { color:var(--rose); flex:none; }
+  .partie .corps { flex:1; }
+  .partie .nb { color:var(--doux); font-variant-numeric:tabular-nums; }
+  .ligne { display:flex; align-items:center; }
+  .cocher { flex:1; min-width:0; display:flex; gap:14px; align-items:center; text-align:left; padding:14px 0; }
+  .cocher > span:last-child { min-width:0; overflow-wrap:anywhere; }
+  .marque { flex:none; width:28px; height:28px; border-radius:50%; border:2px solid #CC98AE; display:grid; place-items:center; font-size:15px; font-weight:700; color:#fff; }
+  .fait .marque { background:var(--rose); border-color:var(--rose); }
+  .fait .nom { color:var(--doux); }
+  .nom { font-weight:600; display:block; }
+  .note { display:block; font-size:15px; color:var(--doux); }
+  .lancer, .plein { background:var(--rose); color:#fff; font-weight:600; }
+  .lancer { flex:none; border-radius:99px; padding:11px 18px; margin-left:10px; }
+  .suppr { flex:none; width:46px; height:46px; font-size:24px; color:var(--rose); }
+  .choix { display:flex; flex-wrap:wrap; gap:8px; padding:0 0 16px 42px; }
+  .choix button { background:var(--fond); border:1.5px solid #E7BFCF; border-radius:99px; padding:9px 14px; font-size:15px; }
+  .choix button[aria-pressed=true] { background:var(--pale); border-color:var(--rose); color:var(--rose); font-weight:600; }
+  form { display:flex; gap:8px; margin-top:12px; }
+  input { flex:1; min-width:0; padding:13px 14px; border:1.5px solid #CC98AE; border-radius:14px; background:#fff; }
+  .plein { border-radius:14px; padding:12px 16px; }
+  .lien { color:var(--rose); font-weight:600; padding:14px 0; margin-right:22px; }
+  .info { font-size:15px; color:var(--doux); margin-top:14px; }
+  .exos { list-style:none; padding:0 16px; background:#fff; border-radius:20px; }
+  .exos li { padding:13px 0; }
+
+  .totaux { display:grid; grid-template-columns:repeat(3,1fr); margin-top:22px; }
+  .totaux div + div { border-left:1px solid #EFCBD9; padding-left:16px; }
+  .totaux span { display:block; font-size:15px; color:var(--doux); margin-top:4px; }
+  table { width:100%; border-collapse:collapse; margin-top:26px; table-layout:fixed; }
+  th { font-weight:600; font-size:14px; color:var(--doux); padding:8px 0; }
+  tbody th { text-align:left; color:var(--encre); font-size:15px; line-height:1.25; }
+  col:first-child { width:30%; }
+  td { text-align:center; padding:10px 0; }
+  tbody tr > * { border-top:1px solid #F3D5E0; }
+  td i { display:inline-block; width:22px; height:22px; border-radius:50%; background:var(--pale); vertical-align:middle; }
+  td i.oui { background:var(--rose); }
+
+  nav { position:fixed; inset:auto 0 0; background:#fff; border-top:1px solid var(--trait); display:flex; justify-content:center; padding:8px 10px calc(env(safe-area-inset-bottom) + 6px); }
+  nav button { flex:1; max-width:140px; padding:4px 0; font-size:12px; font-weight:600; color:var(--doux); }
+  nav svg { display:block; margin:0 auto 2px; }
+  nav button[aria-pressed=true] { color:var(--rose); }
+
+  dialog { border:0; padding:0; width:100%; height:100%; max-width:none; max-height:none; background:var(--pale); color:var(--encre); }
+  .seance { min-height:100%; max-width:560px; margin:0 auto; padding:calc(env(safe-area-inset-top) + 28px) 24px calc(env(safe-area-inset-bottom) + 26px); display:flex; flex-direction:column; }
+  .seance h2 { font-size:34px; line-height:1.1; margin:6px 0 10px; }
+  .chiffre { font-size:min(42vw,190px); font-weight:700; line-height:1; margin:auto 0; font-variant-numeric:tabular-nums; }
+  .effort { background:var(--rose); color:#fff; }
+  .boutons { display:flex; gap:10px; }
+  .boutons button { flex:1; border-radius:14px; padding:16px 6px; font-weight:600; background:#fff; color:var(--encre); }
+  .boutons .plein { background:var(--encre); color:#fff; }
+  @media (prefers-reduced-motion:reduce) { #soleil { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+  <section id="vue-accueil">
+    <h1>Bonjour Yossra</h1>
+    <p class="sous" id="date"></p>
+    <div class="semaine" id="semaine"></div>
+    <div class="horizon">
+      <svg viewBox="0 0 350 190" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+        <g id="soleil"><circle cx="270" cy="176" r="40" fill="#F27BA5"/></g>
+        <path d="M-400 146H800V190H-400Z" fill="#8F1F4E"/>
+        <path d="M232 157h76M248 168h44M259 179h22" stroke="#F27BA5" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div aria-live="polite"><p class="grand" id="compte"></p><p id="phrase"></p></div>
+    </div>
+    <h2>Mes horaires du jour</h2>
+    <div class="segments" id="types" role="group" aria-label="Mes horaires du jour"></div>
+    <h2>Prochaine étape</h2>
+    <div class="suite" id="suite"></div>
+    <h2>Ma routine</h2>
+    <ul class="liste" id="parties"></ul>
+    <p class="info" id="etat"></p>
+  </section>
+
+  <section id="vue-soins" hidden>
+    <h1>Mes soins</h1>
+    <p class="sous">Dans l'ordre, du premier au dernier</p>
+    <div class="segments" id="moments" role="group" aria-label="Moment" style="margin:20px 0 16px"></div>
+    <div id="liste-soins"></div>
+  </section>
+
+  <section id="vue-sport" hidden>
+    <h1>Mon sport</h1>
+    <p class="sous" id="quand"></p>
+    <div id="liste-sport" style="margin-top:20px"></div>
+    <h2>La séance ventre</h2>
+    <ul class="exos" id="exos"></ul>
+  </section>
+
+  <section id="vue-suivi" hidden>
+    <h1>Mon suivi</h1>
+    <p class="sous">Mes 7 derniers jours</p>
+    <div class="totaux" id="totaux"></div>
+    <table><colgroup><col></colgroup><thead id="jours"></thead><tbody id="grille"></tbody></table>
+    <p class="info">Un jour vide n'efface rien : tu reprends quand tu peux.</p>
+  </section>
+</main>
+
+<nav aria-label="Pages" id="onglets"></nav>
+
+<dialog id="dialogue" aria-labelledby="exo">
+  <div class="seance" id="seance">
+    <p id="etape"></p>
+    <h2 id="exo"></h2>
+    <p id="consigne"></p>
+    <p class="chiffre" id="secondes"></p>
+    <div class="boutons">
+      <button type="button" id="arreter">Arrêter</button>
+      <button type="button" id="passer">Passer</button>
+      <button type="button" class="plein" id="pause">Pause</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const CLE = 'ma-journee-donnees';
+const $ = id => document.getElementById(id);
+const el = (tag, classe, texte) => { const e = document.createElement(tag); if (classe) e.className = classe; if (texte != null) e.textContent = texte; if (tag === 'button') e.type = 'button'; return e; };
+
+const TYPES = {
+  matin: { nom:'7 h – 14 h', bouger:'Après le travail', activite:'30 min, à ton rythme', tours:2 },
+  aprem: { nom:'14 h – 21 h', bouger:'Avant le travail', activite:'30 min, à ton rythme', tours:2 },
+  nuit:  { nom:'Nuit', bouger:'Avant le travail', activite:'15 à 20 min, tranquille', tours:1 },
+  repos: { nom:'Repos', bouger:'Dans la journée', activite:'45 min, celle qui te fait envie', tours:2 }
+};
+const ACTIVITES = ['Marche', 'Course', 'Vélo', 'Natation'];
+const depart = () => ({
+  reveil: [
+    { id:'r1', t:'Nettoyant doux' },
+    { id:'r2', t:'Sérum vitamine C', n:'Anti-âge, sur peau sèche' },
+    { id:'r3', t:'Crème hydratante' },
+    { id:'r4', t:'Crème solaire SPF 50', n:'Le geste anti-âge le plus utile. Visage, cou et mains' },
+    { id:'r5', t:"Un grand verre d'eau" }
+  ],
+  bouger: [
+    { id:'ventre', t:'Exercices ventre' },
+    { id:'activite', t:'Mon activité' },
+    { id:'b3', t:'Étirements', n:'5 min : dos, hanches, épaules' }
+  ],
+  dodo: [
+    { id:'d1', t:'Démaquillant et nettoyant' },
+    { id:'d2', t:'Rétinol', n:'2 fois par semaine au début. Jamais enceinte' },
+    { id:'d3', t:'Crème hydratante', n:'Visage et cou' },
+    { id:'d4', t:'Un moment sans écran', n:'Lecture, musique ou respiration' }
+  ]
+});
+const EXOS = [
+  ['Planche', "Sur les avant-bras. Pose les genoux si c'est trop dur. Garde le dos droit."],
+  ['Dead bug', "Sur le dos, bras et genoux en l'air. Descends un bras et la jambe opposée, puis change."],
+  ['Pont', 'Sur le dos, pieds au sol. Monte le bassin, serre les fesses, redescends lentement.'],
+  ['Planche côté droit', 'Sur l’avant-bras droit, genoux pliés ou jambes tendues. Bassin haut.'],
+  ['Planche côté gauche', 'Sur l’avant-bras gauche, genoux pliés ou jambes tendues. Bassin haut.'],
+  ['Bird dog', 'À quatre pattes. Tends un bras et la jambe opposée, tiens 2 secondes, puis change.']
+];
+
+let D = { routine:depart(), jours:{}, type:'matin' }, stockage = true, edition = false, vue = 'accueil';
+try {
+  const lu = JSON.parse(localStorage.getItem(CLE));
+  if (lu && lu.routine && lu.jours && TYPES[lu.type]) D = lu;
+} catch (e) { stockage = false; }
+const enregistrer = () => { try { localStorage.setItem(CLE, JSON.stringify(D)); stockage = true; } catch (e) { stockage = false; } };
+
+const cle = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+const decale = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+// La journée change à 4 h, ou à midi après une nuit de travail : les soins avant de dormir comptent pour la veille.
+function jourActuel() {
+  const m = new Date(), veille = decale(m, -1), j = D.jours[cle(veille)];
+  return m.getHours() < 4 || (m.getHours() < 12 && j && j.type === 'nuit') ? veille : decale(m, 0);
+}
+const lireJour = () => D.jours[cle(jourActuel())] || { type:D.type, faits:[], bilan:{} };
+function changer(action) {
+  const k = cle(jourActuel()), j = lireJour();
+  action(j);
+  const tout = s => D.routine[s].length > 0 && D.routine[s].every(x => j.faits.includes(x.id));
+  j.bilan = { reveil:tout('reveil'), ventre:j.faits.includes('ventre'), activite:j.faits.includes('activite'), dodo:tout('dodo') };
+  const ids = Object.values(D.routine).flat().map(x => x.id);
+  j.bilan.part = ids.length ? ids.filter(x => j.faits.includes(x)).length / ids.length : 0;
+  D.jours[k] = j;
+  enregistrer(); afficher();
+}
+const basculer = (j, id, oui) => { j.faits = j.faits.filter(x => x !== id); if (oui) j.faits.push(id); };
+
+function ligne(x, s, j) {
+  const fait = j.faits.includes(x.id), li = el('li', fait ? 'fait' : ''), l = el('div', 'ligne');
+  const b = el('button', 'cocher'), marque = el('span', 'marque', fait ? '✓' : ''), txt = el('span');
+  b.dataset.id = x.id;
+  b.setAttribute('aria-pressed', fait); marque.setAttribute('aria-hidden', 'true');
+  const tours = TYPES[j.type].tours;
+  const note = x.id === 'ventre' ? (tours === 1 ? 'Séance courte, 5 min' : 'Séance guidée, 9 min')
+    : x.id === 'activite' ? TYPES[j.type].activite : x.n;
+  txt.append(el('span', 'nom', x.t)); if (note) txt.append(el('span', 'note', note));
+  b.append(marque, txt);
+  b.onclick = () => { changer(j => { basculer(j, x.id, !fait); if (x.id === 'activite' && fait) delete j.activite; }); document.querySelector(`[data-id="${x.id}"]`)?.focus({ preventScroll:true }); };
+  l.append(b);
+  if (edition) {
+    const sup = el('button', 'suppr', '×'); sup.setAttribute('aria-label', 'Supprimer ' + x.t);
+    sup.onclick = () => changer(j => { D.routine[s] = D.routine[s].filter(y => y.id !== x.id); basculer(j, x.id, false); });
+    l.append(sup);
+  } else if (x.id === 'ventre' && !fait) {
+    const go = el('button', 'lancer', 'Lancer'); go.setAttribute('aria-label', 'Lancer la séance ventre'); go.onclick = () => lancer(tours); l.append(go);
+  }
+  li.append(l);
+  if (x.id === 'activite' && !edition) {
+    const c = el('div', 'choix');
+    ACTIVITES.forEach(a => {
+      const b = el('button', '', a); b.setAttribute('aria-pressed', j.activite === a);
+      b.onclick = () => changer(j => { const oui = j.activite !== a; if (oui) j.activite = a; else delete j.activite; basculer(j, 'activite', oui); });
+      c.append(b);
+    });
+    li.append(c);
+  }
+  return li;
+}
+
+const ICONES = {
+  accueil:'<path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.500a.5.5 0 0 1-.5-.5Z"/>',
+  soins:'<path d="M12 3.500c3.600 4.200 5.800 7 5.800 10.200a5.800 5.800 0 0 1-11.600 0C6.200 10.500 8.400 7.700 12 3.500Z"/><path d="M9.300 14.200a2.800 2.800 0 0 0 2.500 2.600"/>',
+  sport:'<path d="M8 12h8M8 7v10M16 7v10M5 9.500v5M19 9.500v5"/>',
+  suivi:'<path d="M5 20v-6M12 20V5M19 20v-9"/>',
+  dodo:'<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10Z"/>'
+};
+const icone = n => { const s = document.createElement('span'); s.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]}</svg>`; return s.firstChild; };
+let moment = 'reveil';
+const aller = (v, m) => { vue = v; edition = false; if (m) moment = m; afficher(); scrollTo(0, 0); };
+const segments = (id, choix, actif, action) => $(id).replaceChildren(...choix.map(([k, nom]) => {
+  const b = el('button', '', nom); b.setAttribute('aria-pressed', k === actif); b.onclick = () => action(k); return b;
+}));
+
+function blocListe(s, j) {
+  const ul = el('ul', 'liste'), sortie = [ul];
+  ul.append(...D.routine[s].map(x => ligne(x, s, j)));
+  ul.hidden = !D.routine[s].length;
+  if (!D.routine[s].length && !edition) sortie.push(el('p', 'info', 'Rien ici. Touche Modifier pour ajouter une étape.'));
+  if (edition) {
+    const f = el('form'), i = el('input'), b = el('button', 'plein', 'Ajouter');
+    b.type = 'submit'; i.placeholder = 'Nouvelle étape'; i.maxLength = 80; i.setAttribute('aria-label', 'Nouvelle étape');
+    f.append(i, b);
+    f.onsubmit = e => { e.preventDefault(); const t = i.value.trim(); if (t) changer(() => D.routine[s].push({ id:'p' + Date.now(), t })); };
+    sortie.push(f);
+  }
+  const m = el('button', 'lien', edition ? 'Terminer' : 'Modifier');
+  m.onclick = () => { edition = !edition; afficher(); };
+  sortie.push(m);
+  if (edition) {
+    const r = el('button', 'lien', 'Remettre la liste de départ');
+    r.onclick = () => { if (confirm('Remettre cette liste comme au départ ? Tes ajouts ici seront supprimés.')) changer(() => { D.routine[s] = depart()[s]; }); };
+    sortie.push(r);
+  }
+  return sortie;
+}
+
+function afficher() {
+  const j = lireJour(), jour = jourActuel(), ordre = ['reveil', 'bouger', 'dodo'];
+  const tous = ordre.flatMap(s => D.routine[s].map(x => ({ ...x, s })));
+  const faits = tous.filter(x => j.faits.includes(x.id)).length, part = tous.length ? faits / tous.length : 0;
+  const sept = [...Array(7)].map((_, i) => decale(jour, i - 6));
+
+  $('date').textContent = jour.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' });
+  $('semaine').replaceChildren(...sept.map((d, i) => {
+    const p = i === 6 ? part : D.jours[cle(d)]?.bilan?.part || 0, c = el('div', i === 6 ? 'auj' : ''), tour = 2 * Math.PI * 17;
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', d.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric' }) + ', ' + Math.round(p * 100) + ' %');
+    c.textContent = d.toLocaleDateString('fr-FR', { weekday:'narrow' });
+    const s = el('span');
+    s.innerHTML = `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" stroke="#FCDDE8"/>${p ? `<circle cx="20" cy="20" r="17" stroke="#CF2E6C" stroke-linecap="round" stroke-dasharray="${tour * p} ${tour}" transform="rotate(-90 20 20)"/>` : ''}<text x="20" y="25">${d.getDate()}</text></svg>`;
+    c.append(s.firstChild);
+    return c;
+  }));
+  $('compte').textContent = faits + ' / ' + tous.length;
+  $('phrase').textContent = !faits ? 'Le soleil monte à chaque étape' : part === 1 ? 'Tout est fait, bravo' : 'étapes faites';
+  $('soleil').style.transform = `translateY(${-112 * part}px)`;
+  segments('types', Object.entries(TYPES).map(([k, t]) => [k, t.nom]), j.type, k => changer(j => { j.type = D.type = k; }));
+
+  const x = tous.find(x => !j.faits.includes(x.id)), txt = el('div'), noms = { reveil:'Au réveil', bouger:TYPES[j.type].bouger, dodo:'Avant de dormir' };
+  $('suite').replaceChildren(txt);
+  if (!x) txt.append(el('strong', '', tous.length ? 'Journée terminée' : 'Ta routine est vide'), el('span', '', tous.length ? 'Tu peux te reposer.' : 'Ajoute des étapes dans Soins ou Sport.'));
+  else {
+    txt.append(el('strong', '', x.t), el('span', '', noms[x.s]));
+    const b = el('button', '', x.id === 'ventre' ? 'Lancer' : x.id === 'activite' ? 'Choisir' : 'Fait');
+    b.onclick = () => x.id === 'ventre' ? lancer(TYPES[j.type].tours) : x.id === 'activite' ? aller('sport') : changer(j => basculer(j, x.id, true));
+    $('suite').append(b);
+  }
+  $('parties').replaceChildren(...[['reveil', 'Soins au réveil', 'soins'], ['bouger', 'Sport', 'sport'], ['dodo', 'Soins avant de dormir', 'dodo']].map(([s, nom, ic]) => {
+    const li = el('li'), b = el('button', 'partie');
+    b.append(icone(ic), el('span', 'corps nom', nom), el('span', 'nb', D.routine[s].filter(x => j.faits.includes(x.id)).length + ' / ' + D.routine[s].length));
+    b.onclick = () => s === 'bouger' ? aller('sport') : aller('soins', s);
+    li.append(b); return li;
+  }));
+  const installee = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  $('etat').textContent = !stockage ? "Tes étapes ne peuvent pas être enregistrées ici." : installee ? '' : "Pour l'installer sur iPhone : Partager, puis Sur l'écran d'accueil.";
+
+  segments('moments', [['reveil', 'Au réveil'], ['dodo', 'Avant de dormir']], moment, k => { moment = k; afficher(); });
+  if (vue === 'soins') $('liste-soins').replaceChildren(...blocListe(moment, j)); else $('liste-soins').replaceChildren();
+  $('quand').textContent = noms.bouger;
+  if (vue === 'sport') $('liste-sport').replaceChildren(...blocListe('bouger', j)); else $('liste-sport').replaceChildren();
+  $('exos').replaceChildren(...EXOS.map(([n, c]) => { const li = el('li'); li.append(el('span', 'nom', n), el('span', 'note', c)); return li; }));
+
+  const nb = k => sept.filter(d => D.jours[cle(d)]?.bilan?.[k]).length;
+  $('totaux').replaceChildren(...[[nb('reveil') + nb('dodo'), 'routines de soins'], [nb('ventre'), 'séances ventre'], [nb('activite'), 'activités']].map(([n, t]) => { const d = el('div'); d.append(el('strong', 'grand', n), el('span', '', t)); return d; }));
+  const tr = el('tr');
+  tr.append(el('td'), ...sept.map(d => { const th = el('th', '', d.toLocaleDateString('fr-FR', { weekday:'narrow' })); th.setAttribute('aria-label', d.toLocaleDateString('fr-FR', { weekday:'long' })); return th; }));
+  $('jours').replaceChildren(tr);
+  $('grille').replaceChildren(...[['reveil', 'Au réveil'], ['ventre', 'Ventre'], ['activite', 'Activité'], ['dodo', 'Avant de dormir']].map(([k, nom]) => {
+    const tr = el('tr'); tr.append(el('th', '', nom));
+    sept.forEach(d => { const oui = !!D.jours[cle(d)]?.bilan?.[k], td = el('td'), i = el('i', oui ? 'oui' : ''); i.setAttribute('role', 'img'); i.setAttribute('aria-label', oui ? 'fait' : 'pas fait'); td.append(i); tr.append(td); });
+    return tr;
+  }));
+
+  ['accueil', 'soins', 'sport', 'suivi'].forEach(v => $('vue-' + v).hidden = v !== vue);
+  $('onglets').replaceChildren(...[['accueil', 'Accueil'], ['soins', 'Soins'], ['sport', 'Sport'], ['suivi', 'Suivi']].map(([v, nom]) => {
+    const b = el('button'); b.dataset.vue = v; b.setAttribute('aria-pressed', v === vue); b.append(icone(v), nom); b.onclick = () => aller(v); return b;
+  }));
+}
+
+// Séance guidée
+let S = null, son = null, ecran = null;
+function bip(f) { try { const o = son.createOscillator(), g = son.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.2, son.currentTime); g.gain.exponentialRampToValueAtTime(.001, son.currentTime + .25); o.connect(g).connect(son.destination); o.start(); o.stop(son.currentTime + .25); } catch (e) {} }
+async function garderEcran() { try { ecran = await navigator.wakeLock.request('screen'); } catch (e) {} }
+function lancer(tours) {
+  const etapes = [];
+  for (let t = 1; t <= tours; t++) EXOS.forEach((x, i) => {
+    etapes.push({ x, t, i, repos:true, s:etapes.length ? 15 : 8 }, { x, t, i, s:30 });
+  });
+  try { son = son || new (window.AudioContext || window.webkitAudioContext)(); son.resume(); } catch (e) {}
+  S = { etapes, tours, n:-1 };
+  $('dialogue').showModal(); garderEcran(); suivante();
+}
+function suivante() {
+  S.n++;
+  if (S.n >= S.etapes.length) { fermer(); bip(990); return changer(j => basculer(j, 'ventre', true)); }
+  const e = S.etapes[S.n];
+  S.fin = Date.now() + e.s * 1000; S.reste = null; S.vu = null;
+  $('etape').textContent = (e.repos ? (S.n ? 'Repos, ensuite' : 'Prépare-toi') : 'Exercice ' + (e.i + 1) + ' sur ' + EXOS.length) + (S.tours > 1 ? ', tour ' + e.t : '');
+  $('exo').textContent = e.x[0]; $('consigne').textContent = e.x[1];
+  $('dialogue').classList.toggle('effort', !e.repos);
+  $('pause').textContent = 'Pause';
+  if (S.n) bip(e.repos ? 440 : 880);
+  clearInterval(S.h); S.h = setInterval(battre, 200); battre();
+}
+function battre() {
+  if (!S || S.reste != null) return;
+  const r = Math.ceil((S.fin - Date.now()) / 1000);
+  if (r <= 0) return suivante();
+  if (r !== S.vu) { S.vu = r; $('secondes').textContent = r; if (r <= 3) bip(600); }
+}
+function fermer() { clearInterval(S?.h); S = null; ecran?.release?.().catch(() => {}); ecran = null; if ($('dialogue').open) $('dialogue').close(); }
+$('pause').onclick = () => {
+  if (S.reste == null) { S.reste = S.fin - Date.now(); $('pause').textContent = 'Reprendre'; }
+  else { S.fin = Date.now() + S.reste; S.reste = null; $('pause').textContent = 'Pause'; }
+};
+$('passer').onclick = suivante;
+$('arreter').onclick = fermer;
+$('dialogue').addEventListener('cancel', e => { e.preventDefault(); fermer(); });
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (S && S.reste == null) $('pause').click(); } else { if (S) garderEcran(); else if (!edition) afficher(); } });
+afficher();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
