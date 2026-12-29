@@ -1,3 +1,4 @@
+import { Dressing } from './screens/dressing.tsx';
 import { useEffect } from 'react';
 import { useRoute } from './lib/router.ts';
 import { DEMO, retry, useStore } from './lib/store.ts';
@@ -15,7 +16,7 @@ import { Jardin, Recompenses } from './screens/jardin.tsx';
 import { today } from './lib/domain.ts';
 function View() {
   const { parts: [a, b, c], q, path } = useRoute();
-  if (a === 'rituels') { if (b === 'sport') return c ? <ZoneScreen key={c} zone={c as Zone} /> : <Sport />; if (b === 'beaute') return c ? <Checklist key={c} list={['soir', 'corps', 'shower'].includes(c) ? c : 'soir'} /> : <Beaute />; if (b === 'motivation') return <Motivation />; if (b === 'douaa') return <DouaaScreen />; if (b === 'elegance') return c ? <Exo key={c} id={c} /> : <Elegance q={q} />; if (b === 'bien-etre') return c ? <IdeaScreen key={c} id={c} /> : <BienEtre />; return <Rituels />; }
+  if (a === 'rituels') { if (b === 'sport') return c ? <ZoneScreen key={c} zone={c as Zone} /> : <Sport />; if (b === 'beaute') return c ? <Checklist key={c} list={['soir', 'corps', 'shower'].includes(c) ? c : 'soir'} /> : <Beaute />; if (b === 'motivation') return <Motivation />; if (b === 'douaa') return <DouaaScreen />; if (b === 'dressing') return <Dressing />; if (b === 'elegance') return c ? <Exo key={c} id={c} /> : <Elegance q={q} />; if (b === 'bien-etre') return c ? <IdeaScreen key={c} id={c} /> : <BienEtre />; return <Rituels />; }
   if (a === 'cuisine') { switch (b) { case 'stock': return <Stock />; case 'courses': return <Courses />; case 'recettes': return <Recettes />; case 'recette': return <Fiche key={c} id={c} q={q} />; case 'modifier': return <Editeur key={path} id={c} q={q} />; case 'menu': return <Menu />; case 'inspirations': return <Inspirations key={path} q={q} />; case 'ajouter': return <AjouterPlat q={q} />; case 'preparations': return <Prepa />; case 'smoothies': return <Smoothies />; default: return <Cuisine />; } }
   if (a === 'planning') { if (b === 'mois') return <Month />; if (b === 'import') return <Import />; if (b === 'shift') return <ShiftScreen key={path} d={/^\d{4}-\d\d-\d\d$/.test(q.get('d') ?? '') ? q.get('d')! : today()} />; return <Planning />; }
   if (a === 'jardin') return b === 'recompenses' ? <Recompenses /> : <Jardin />;

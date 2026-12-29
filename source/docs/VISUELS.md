@@ -22,3 +22,7 @@ Il manque une tenue pour temps chaud : l'app le dit et propose d'ajouter la tien
 ## Cuisine
 
 Aucune image d'origine : les photos de recettes, de smoothies et d'inspirations sont ajoutées par la propriétaire (bucket privé `photos`). Les autres visuels se remplacent dans Mon profil, Mes images.
+
+## Tenues
+
+Aucune tenue d'origine : l'app compose avec les vêtements photographiés dans Mon dressing (`src/lib/tenues.ts`).

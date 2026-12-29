@@ -18,11 +18,6 @@ export const IDEAS: Idea[] = [
   { id: 'jasmin', title: 'Une fleur près de la fenêtre', mood: 'deco', minutes: 5, cost: 'petit', img: 'jasmin', text: 'Une seule tige dans un petit vase suffit à changer une pièce.' },
 ];
 export interface Outfit { id: string; title: string; photo: string; warmth: 'froid' | 'doux' | 'chaud'; pieces: string }
-export const OUTFITS: Outfit[] = [
-  { id: 'tenue-1', title: 'Manteau camel et maille', photo: 'tenue-1', warmth: 'froid', pieces: 'Manteau camel, pull torsadé, pantalon à pinces, mocassins, sac, écharpe' },
-  { id: 'tenue-2', title: 'Camel et bordeaux', photo: 'tenue-2', warmth: 'froid', pieces: 'Manteau camel, pull crème, pantalon taupe, mocassins, sac bordeaux' },
-  { id: 'tenue-4', title: 'Blazer ivoire', photo: 'elegance', warmth: 'doux', pieces: 'Blazer ivoire, pantalon assorti, sac beige' },
-];
 export const EXOS = [
   { id: 'posture', title: 'Posture', img: 'ex-posture', steps: ['Debout, pieds à la largeur du bassin.', 'Imagine un fil qui te grandit par le sommet du crâne.', 'Relâche les épaules, ouvre doucement la poitrine.', 'Respire cinq fois en gardant cette position.'] },
   { id: 'diction', title: 'Diction', img: 'ex-diction', steps: ['Choisis un paragraphe que tu aimes.', 'Lis-le à voix haute, lentement, en articulant chaque syllabe.', 'Marque une vraie pause à chaque point.', 'Relis-le une seconde fois avec le sourire.'] },

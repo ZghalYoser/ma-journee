@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { useSyncExternalStore } from 'react';
 /** Magasin local : la base en ligne fait foi. Chaque écriture passe par une file conservée sur l'appareil jusqu'à confirmation du serveur. */
-export const TABLES = ['settings', 'shifts', 'events', 'day_items', 'activities', 'checklists', 'routines', 'products', 'recipes', 'stock', 'menu', 'shopping', 'favorites', 'garden', 'wishes', 'outfits', 'outfit_choices', 'sessions', 'reminders', 'push_subscriptions', 'notifications', 'lists', 'photos', 'inspirations'] as const;
+export const TABLES = ['settings', 'shifts', 'events', 'day_items', 'activities', 'checklists', 'routines', 'products', 'recipes', 'stock', 'menu', 'shopping', 'favorites', 'garden', 'wishes', 'outfits', 'outfit_choices', 'sessions', 'reminders', 'push_subscriptions', 'notifications', 'lists', 'photos', 'inspirations', 'clothes'] as const;
 export type Table = (typeof TABLES)[number];
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Row = Record<string, any> & { id: string };
