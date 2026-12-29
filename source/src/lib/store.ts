@@ -112,7 +112,7 @@ export async function uploadPhoto(file: File, max = 1200): Promise<string> {
   const { error } = await sb.storage.from('photos').upload(path, blob, { contentType: 'image/jpeg' }); if (error) throw error; return path;
 }
 /** Supprime le fichier, sauf si une autre fiche l'utilise encore. */
-export const deletePhoto = (ref?: string | null) => { if (!DEMO && ref?.includes('/') && !ref.startsWith('data:') && TABLES.reduce((n, t) => n + S.rows[t].filter((r) => r.photo === ref || r.avatar === ref || r.sport?.why_photo === ref).length, 0) <= 1) void sb.storage.from('photos').remove([ref]); };
+export const deletePhoto = (ref?: string | null) => { if (!DEMO && ref?.includes('/') && !/^(data|https):/.test(ref) && TABLES.reduce((n, t) => n + S.rows[t].filter((r) => r.photo === ref || r.avatar === ref || r.sport?.why_photo === ref).length, 0) <= 1) void sb.storage.from('photos').remove([ref]); };
 /* ---------- Notifications push ---------- */
 const b64 = (s: string) => Uint8Array.from(atob((s + '='.repeat((4 - (s.length % 4)) % 4)).replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
 export type PushState = 'indisponible' | 'installer' | 'refuse' | 'inactif' | 'actif';

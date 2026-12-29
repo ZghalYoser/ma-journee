@@ -25,6 +25,7 @@
 - Réussi — Tenue : météo du lieu et de l’heure de départ ; indisponibilité annoncée
 - Réussi — Recette personnelle avec photo privée
 - Réussi — Mes photos : aucune image d’origine en cuisine, photo d’une recette, inspirations, recette créée depuis une inspiration
+- Réussi — Liens : Instagram et YouTube en inspiration, puis dans une recette
 - Réussi — Notifications refusées : les rappels restent dans la cloche
 - Réussi — 45 écrans à 375 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
 - Réussi — 45 écrans à 390 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
