@@ -18,3 +18,7 @@ Recettes, tenues, produits et souhaits acceptent aussi tes propres photos depuis
 | Texte arabe | quran-json 3.1.2 / QuranEnc (CC BY-SA 4.0) ; français rédigé pour l'app, à relire |
 
 Il manque une tenue pour temps chaud : l'app le dit et propose d'ajouter la tienne.
+
+## Cuisine
+
+Aucune image d'origine : les photos de recettes, de smoothies et d'inspirations sont ajoutées par la propriétaire (bucket privé `photos`). Les autres visuels se remplacent dans Mon profil, Mes images.

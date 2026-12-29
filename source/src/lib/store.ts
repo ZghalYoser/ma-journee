@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { useSyncExternalStore } from 'react';
 /** Magasin local : la base en ligne fait foi. Chaque écriture passe par une file conservée sur l'appareil jusqu'à confirmation du serveur. */
-export const TABLES = ['settings', 'shifts', 'events', 'day_items', 'activities', 'checklists', 'routines', 'products', 'recipes', 'stock', 'menu', 'shopping', 'favorites', 'garden', 'wishes', 'outfits', 'outfit_choices', 'sessions', 'reminders', 'push_subscriptions', 'notifications', 'lists'] as const;
+export const TABLES = ['settings', 'shifts', 'events', 'day_items', 'activities', 'checklists', 'routines', 'products', 'recipes', 'stock', 'menu', 'shopping', 'favorites', 'garden', 'wishes', 'outfits', 'outfit_choices', 'sessions', 'reminders', 'push_subscriptions', 'notifications', 'lists', 'photos', 'inspirations'] as const;
 export type Table = (typeof TABLES)[number];
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Row = Record<string, any> & { id: string };
@@ -111,7 +111,8 @@ export async function uploadPhoto(file: File, max = 1200): Promise<string> {
   const blob = await new Promise<Blob>((r, j) => c.toBlob((b) => (b ? r(b) : j(new Error('image'))), 'image/jpeg', 0.82)), path = `${S.user!.id}/${crypto.randomUUID()}.jpg`;
   const { error } = await sb.storage.from('photos').upload(path, blob, { contentType: 'image/jpeg' }); if (error) throw error; return path;
 }
-export const deletePhoto = (ref?: string | null) => { if (!DEMO && ref?.includes('/')) void sb.storage.from('photos').remove([ref]); };
+/** Supprime le fichier, sauf si une autre fiche l'utilise encore. */
+export const deletePhoto = (ref?: string | null) => { if (!DEMO && ref?.includes('/') && !ref.startsWith('data:') && TABLES.reduce((n, t) => n + S.rows[t].filter((r) => r.photo === ref || r.avatar === ref || r.sport?.why_photo === ref).length, 0) <= 1) void sb.storage.from('photos').remove([ref]); };
 /* ---------- Notifications push ---------- */
 const b64 = (s: string) => Uint8Array.from(atob((s + '='.repeat((4 - (s.length % 4)) % 4)).replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
 export type PushState = 'indisponible' | 'installer' | 'refuse' | 'inactif' | 'actif';

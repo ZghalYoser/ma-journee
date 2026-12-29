@@ -7,19 +7,19 @@ import { Btn, Logo, Tabs, Toast } from './ui/kit.tsx';
 import { Login, NewPassword, Onboarding } from './screens/auth.tsx';
 import { Bell, Home, syncBell } from './screens/home.tsx';
 import { Import, Month, Planning, ShiftScreen } from './screens/planning.tsx';
-import { Confid, Credits, Favoris, Horaires, Moi, Notifs, Preferences, Profil } from './screens/profil.tsx';
+import { Confid, Credits, MesImages, Favoris, Horaires, Moi, Notifs, Preferences, Profil } from './screens/profil.tsx';
 import { Beaute, BienEtre, Motivation, Checklist, DouaaScreen, Elegance, Exo, IdeaScreen, Rituels, Seance, Sport, ZoneScreen } from './screens/rituels.tsx';
-import { AjouterPlat, Courses, Cuisine, Editeur, Fiche, Menu, Prepa, Recettes, Smoothies, Stock } from './screens/cuisine.tsx';
+import { AjouterPlat, Courses, Cuisine, Editeur, Fiche, Inspirations, Menu, Prepa, Recettes, Smoothies, Stock } from './screens/cuisine.tsx';
 import { ListeScreen, Listes } from './screens/listes.tsx';
 import { Jardin, Recompenses } from './screens/jardin.tsx';
 import { today } from './lib/domain.ts';
 function View() {
   const { parts: [a, b, c], q, path } = useRoute();
   if (a === 'rituels') { if (b === 'sport') return c ? <ZoneScreen key={c} zone={c as Zone} /> : <Sport />; if (b === 'beaute') return c ? <Checklist key={c} list={['soir', 'corps', 'shower'].includes(c) ? c : 'soir'} /> : <Beaute />; if (b === 'motivation') return <Motivation />; if (b === 'douaa') return <DouaaScreen />; if (b === 'elegance') return c ? <Exo key={c} id={c} /> : <Elegance q={q} />; if (b === 'bien-etre') return c ? <IdeaScreen key={c} id={c} /> : <BienEtre />; return <Rituels />; }
-  if (a === 'cuisine') { switch (b) { case 'stock': return <Stock />; case 'courses': return <Courses />; case 'recettes': return <Recettes />; case 'recette': return <Fiche key={c} id={c} q={q} />; case 'modifier': return <Editeur key={c} id={c} />; case 'menu': return <Menu />; case 'ajouter': return <AjouterPlat q={q} />; case 'preparations': return <Prepa />; case 'smoothies': return <Smoothies />; default: return <Cuisine />; } }
+  if (a === 'cuisine') { switch (b) { case 'stock': return <Stock />; case 'courses': return <Courses />; case 'recettes': return <Recettes />; case 'recette': return <Fiche key={c} id={c} q={q} />; case 'modifier': return <Editeur key={path} id={c} q={q} />; case 'menu': return <Menu />; case 'inspirations': return <Inspirations key={path} q={q} />; case 'ajouter': return <AjouterPlat q={q} />; case 'preparations': return <Prepa />; case 'smoothies': return <Smoothies />; default: return <Cuisine />; } }
   if (a === 'planning') { if (b === 'mois') return <Month />; if (b === 'import') return <Import />; if (b === 'shift') return <ShiftScreen key={path} d={/^\d{4}-\d\d-\d\d$/.test(q.get('d') ?? '') ? q.get('d')! : today()} />; return <Planning />; }
   if (a === 'jardin') return b === 'recompenses' ? <Recompenses /> : <Jardin />;
-  if (a === 'profil') { switch (b) { case 'moi': return <Moi />; case 'horaires': return <Horaires />; case 'preferences': return <Preferences />; case 'favoris': return <Favoris />; case 'notifications': return <Notifs />; case 'confidentialite': return <Confid />; case 'credits': return <Credits />; default: return <Profil />; } }
+  if (a === 'profil') { switch (b) { case 'moi': return <Moi />; case 'horaires': return <Horaires />; case 'preferences': return <Preferences />; case 'favoris': return <Favoris />; case 'notifications': return <Notifs />; case 'confidentialite': return <Confid />; case 'images': return <MesImages />; case 'credits': return <Credits />; default: return <Profil />; } }
   if (a === 'listes') return b ? <ListeScreen key={b} id={b} /> : <Listes />;
   if (a === 'rappels') return <Bell />; return <Home />;
 }

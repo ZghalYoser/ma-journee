@@ -1,17 +1,25 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type InputHTMLAttributes, type ReactNode } from 'react';
 import { back, go, useRoute } from '../lib/router.ts';
-import { clearToast, DEMO, photoUrl, remove, retry, save, toast, uploadPhoto, useStore } from '../lib/store.ts';
+import { clearToast, deletePhoto, DEMO, getState, photoUrl, remove, retry, save, toast, uploadPhoto, useRows, useStore } from '../lib/store.ts';
 import { useFav } from '../lib/domain.ts';
 import { Icon } from './icons.tsx';
 export const cx = (...a: (string | false | null | undefined)[]) => a.filter(Boolean).join(' ');
 const embedded = (window as unknown as { __IMG?: Record<string, string> }).__IMG;
 export const img = (n: string) => embedded?.[n] ?? `./img/${n}.webp`;
-export function Photo({ src, alt = '', className, style }: { src?: string | null; alt?: string; className?: string; style?: CSSProperties }) {
-  const priv = !!src && src.includes('/') && !src.startsWith('data:'), [u, set] = useState<string | null>(null), [ko, setKo] = useState(false);
-  useEffect(() => { setKo(false); if (!priv) return; let on = true; void photoUrl(src!).then((x) => on && (x ? set(x) : setKo(true))); return () => { on = false; }; }, [src, priv]);
-  const url = !src ? null : src.startsWith('data:') ? src : priv ? u : img(src);
-  return url && !ko ? <img className={cx('photo', className)} src={url} alt={alt} style={style} decoding="async" onError={() => setKo(true)} /> : <div className={cx('photo', 'vide', className)} style={style} role={alt ? 'img' : undefined} aria-label={alt || undefined}><Icon n="image" /></div>;
+/** Une image de l'app peut être remplacée par une photo personnelle portant le même nom. */
+export const usePhoto = (src?: string | null) => { const o = useRows('photos'); return !src ? null : src.includes('/') || src.startsWith('data:') ? src : (o.find((x) => x.id === src)?.photo as string | undefined) ?? (/^(recette|cuisine)-/.test(src) ? null : src); };
+export function Photo({ src: raw, alt = '', className, style, icon }: { src?: string | null; alt?: string; className?: string; style?: CSSProperties; icon?: string }) {
+  const src = usePhoto(raw), priv = !!src && src.includes('/') && !src.startsWith('data:'), [u, set] = useState<string | null>(null), [ko, setKo] = useState(false);
+  useEffect(() => { setKo(false); set(null); if (!priv) return; let on = true; void photoUrl(src!).then((x) => on && (x ? set(x) : setKo(true))); return () => { on = false; }; }, [src, priv]);
+  const url = !src ? null : src.startsWith('data:') ? src : priv ? u : img(src), tint = ['rose', 'lavande', 'peche', 'menthe'][[...(raw ?? '')].reduce((n, c) => n + c.charCodeAt(0), 0) % 4];
+  return url && !ko ? <img className={cx('photo', className)} src={url} alt={alt} style={style} decoding="async" onError={() => setKo(true)} /> : <div className={cx('photo', 'vide', tint, className)} style={style} role={alt ? 'img' : undefined} aria-label={alt || undefined}>{!(priv && !ko) && <Icon n={icon ?? (/^recette-(fraise-banane|smoothie-fraise|mangue-yaourt|ananas-banane|pomme-kiwi|banane-lait)$/.test(raw ?? '') ? 'verre' : raw?.startsWith('recette-') || !raw ? 'toque' : 'image')} size={30} />}</div>;
 }
+/** Photo modifiable sur place. `value` : photo actuelle ; sans elle, on invite à ajouter la sienne. */
+export function PhotoEdit({ src, name, onChange, onRemove, className, icon }: { src?: string | null; name: string; onChange: (v: string) => void; onRemove?: () => void; className?: string; icon?: string }) {
+  const cur = usePhoto(src), [b, setB] = useState(false);
+  return <div className={cx('hero', 'pe', className)}><Photo src={src} icon={icon} alt={cur ? name : ''} /><label className={cx('pel', !cur && 'seul')}><Icon n="camera" size={20} /><span>{b ? 'Envoi…' : cur ? 'Changer' : 'Ajouter ma photo'}</span><input type="file" accept="image/*" className="sr" disabled={b} aria-label={`${cur ? 'Changer' : 'Ajouter'} la photo : ${name}`} onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; setB(true); try { onChange(await uploadPhoto(f)); toast('Ta photo est ajoutée.'); } catch { toast('La photo n’a pas pu être envoyée. Vérifie ta connexion.'); } setB(false); }} /></label>{cur && onRemove && <button type="button" className="per" aria-label={`Retirer la photo : ${name}`} onClick={onRemove}><Icon n="corbeille" size={20} /></button>}</div>;
+}
+export const setImage = (id: string, photo: string | null) => { const old = getState().rows.photos.find((x) => x.id === id)?.photo; if (old) deletePhoto(old); if (photo) save('photos', { id, photo }); else remove('photos', id); };
 export function IconBtn({ n, label, onClick, active, fill, className }: { n: string; label: string; onClick: () => void; active?: boolean; fill?: boolean; className?: string }) { return <button type="button" className={cx('ib', className)} aria-label={label} aria-pressed={active} onClick={onClick}><Icon n={n} size={24} fill={fill} /></button>; }
 export function Fav({ type, id, label }: { type: string; id: string; label: string }) { const on = useFav(type, id); return <IconBtn n="coeur" fill={on} active={on} className="fav" label={on ? 'Retirer des favoris' : 'Ajouter aux favoris'} onClick={() => (on ? remove('favorites', `${type}:${id}`) : save('favorites', { id: `${type}:${id}`, type, ref: id, label }))} />; }
 export function Screen({ title, sub, parent = '/', right, children, noBack, className }: { title: string; sub?: ReactNode; parent?: string; right?: ReactNode; children: ReactNode; noBack?: boolean; className?: string }) {

@@ -1,7 +1,7 @@
 # Tests
 
 - `npm test` : 22 tests unitaires (planning, sommeil, changement d'heure, rappels, cuisine, douaas). Résultat : 22 réussis.
-- Parcours : `docs/resultats-parcours.md`. 33 parcours dans Chromium, émulation iPhone, 375 et 390 px, contre un vrai PostgreSQL 16, GoTrue 2.170 et PostgREST 12.2, avec les fonctions exécutées par Deno. Résultat : 33 réussis.
+- Parcours : `docs/resultats-parcours.md`. 34 parcours dans Chromium, émulation iPhone, 375 et 390 px, contre un vrai PostgreSQL 16, GoTrue 2.170 et PostgREST 12.2, avec les fonctions exécutées par Deno. Résultat : 33 réussis.
 
 Rejouer : placer les binaires `postgrest` et `auth/gotrue` dans `$STACK`, puis `bash scripts/stack.sh`, `DENO=… bash scripts/functions-local.sh`, construire avec `VITE_SUPABASE_URL=http://localhost:54321 VITE_SUPABASE_KEY=anon-test npx vite build`, et `NODE_TLS_REJECT_UNAUTHORIZED=0 npm run test:e2e`.
 
