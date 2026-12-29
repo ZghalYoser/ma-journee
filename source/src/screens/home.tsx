@@ -6,7 +6,7 @@ import { AFFIRMATIONS, daily, IDEAS } from '../data/wellbeing.ts';
 import { go } from '../lib/router.ts';
 import { getState, patch, remove, save, toast, useRows, useStore } from '../lib/store.ts';
 import { addFree, ctxOf, dayItems, finishItem, FLOWERS, growth, moveItem, setItem, sportOf, today, useDay, useHave, useNow, useRecipes, useSettings, type Universe } from '../lib/domain.ts';
-import { missing } from '../lib/kitchen.ts';
+import { pret } from '../lib/kitchen.ts';
 import { Btn, Chip, cx, Empty, Field, IconBtn, img, Logo, Photo, Pill, Screen, Sheet, Status } from '../ui/kit.tsx';
 import { Icon, KIND_ICON, TINT } from '../ui/icons.tsx';
 import { left, type Liste } from './listes.tsx';
@@ -32,7 +32,7 @@ export function Home() {
   const vis = items.filter((i) => i.status !== 'skipped'), skipped = items.length - vis.length, unread = s.rows.notifications.some((n) => !n.read), nextK = date === now.date ? vis.find((i) => i.status === 'active' && i.min !== null && i.min + i.dur > now.min)?.key : null;
   useEffect(() => { document.title = 'Dear Me'; scrollTo(0, 0); }, []);
   const best = (Object.keys(FLOWERS) as Universe[]).map((u) => ({ u, g: growth(u, s) })).sort((a, b) => b.g.flowers - a.g.flowers || b.g.left - a.g.left)[0], fl = best.g.flowers || best.g.left ? best : { u: 'beaute' as Universe, g: best.g };
-  const ready = (k: string) => { const l = rec.filter((r) => r.kind === k && !missing(r, have).length); return l.length ? daily(l, date) : null; }, dr = ready('boisson'), pl = ready('plat');
+  const ready = (k: string) => { const l = rec.filter((r) => r.kind === k && pret(r, have)); return l.length ? daily(l, date) : null; }, dr = ready('boisson'), pl = ready('plat');
   const w = weekOf(date), g0 = fl.g, leaves = Math.round((g0.left / g0.total) * 5), hm = (m: number) => toHM(m), pour = [dr ? { src: dr.photo, t: dr.title, r: `/cuisine/recette/${dr.id}`, i: 'verre' } : { src: 'cuisine-smoothies', t: 'Smoothies et jus', r: '/cuisine/smoothies', i: 'verre' }, pl ? { src: pl.photo, t: pl.title, r: `/cuisine/recette/${pl.id}`, i: 'toque' } : { src: 'cuisine-batch', t: 'Batch cooking à deux', r: '/cuisine/menu', i: 'marmite' }];
   const todo = s.rows.lists.reduce((a, l) => a + left(l as unknown as Liste, now.date), 0);
   return <main className="screen acc"><header className="top"><h1 style={{ display: 'contents' }}><Logo /></h1><div className="row" style={{ gap: 0 }}><button className="ib" aria-label={unread ? 'Rappels, nouveaux messages' : 'Rappels'} onClick={() => go('/rappels')}><Icon n="cloche" size={25} />{unread && <i className="pt0" />}</button><button className="ib" aria-label="Mon profil" onClick={() => go('/profil')}><Avatar /></button></div></header><Status /><Conflicts />

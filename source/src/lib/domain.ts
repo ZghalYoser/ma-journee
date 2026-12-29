@@ -1,3 +1,5 @@
+import { lireTexte, versIngredients } from './libre.ts';
+import { catalog } from './kitchen.ts';
 import { miniature } from './liens.ts';
 import { useEffect, useMemo, useState } from 'react';
 import { loadCtx } from '@shared/context.ts';
@@ -71,8 +73,8 @@ export function complete(u: Universe, id: string, label: string, date = today())
   return true;
 }
 /* ---------- Cuisine, favoris ---------- */
-export const recipesOf = (s: State): Recipe[] => [...RECIPES, ...s.rows.recipes.map((r) => ({ ...r, photo: r.photo || miniature(r.link) || '', custom: true }) as unknown as Recipe)];
-export const useRecipes = () => { const s = useStore(); return useMemo(() => recipesOf(s), [s.rows.recipes]); };
+export const recipesOf = (s: State): Recipe[] => { const cat = catalog(s.rows.stock as unknown as StockRow[]); return [...RECIPES, ...s.rows.recipes.map((r) => { const lignes = typeof r.ingredients_text === 'string' ? lireTexte(r.ingredients_text, cat) : null; return { ...r, ...(lignes && { lignes, libre: true, ingredients: versIngredients(lignes) }), photo: r.photo || miniature(r.link) || '', custom: true } as unknown as Recipe; })]; };
+export const useRecipes = () => { const s = useStore(); return useMemo(() => recipesOf(s), [s.rows.recipes, s.rows.stock]); };
 export const haveOf = (stock: StockRow[]) => new Set(stock.filter((x) => x.available).map((x) => x.id));
 export const useHave = () => { const st = useRows<StockRow>('stock'); return useMemo(() => haveOf(st), [st]); };
 export const curWeek = () => mondayOf(today());

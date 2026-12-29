@@ -26,6 +26,7 @@
 - Réussi — Recette personnelle avec photo privée
 - Réussi — Mes photos : aucune image d’origine en cuisine, photo d’une recette, inspirations, recette créée depuis une inspiration
 - Réussi — Liens : Instagram et YouTube en inspiration, puis dans une recette
+- Réussi — Ingrédients libres : texte gardé tel quel, produits inconnus dans les courses puis en stock ; nom seul accepté
 - Réussi — Notifications refusées : les rappels restent dans la cloche
 - Réussi — 46 écrans à 375 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
 - Réussi — 46 écrans à 390 px : aucun débordement, cibles d’au moins 44 px, boutons nommés

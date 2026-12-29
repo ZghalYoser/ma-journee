@@ -6,7 +6,7 @@ export interface Ingredient { id: string; name: string; plural?: string; place: 
 export interface RecipeIng { id: string; qty: number | null; unit: Unit; optional?: boolean }
 /** Geste de préparation regroupable : même action et même ingrédient. */
 export interface Prep { action: 'laver' | 'hacher' | 'couper' | 'cuire'; id: string }
-export interface Recipe { id: string; title: string; kind: 'plat' | 'boisson'; minutes: number; servings: number; photo: string; ingredients: RecipeIng[]; steps: string[]; prep?: Prep[]; custom?: boolean; /** Lien d'origine, pour une recette personnelle. */ link?: string }
+export interface Recipe { id: string; title: string; kind: 'plat' | 'boisson'; minutes: number; servings: number; photo: string; ingredients: RecipeIng[]; steps: string[]; prep?: Prep[]; custom?: boolean; /** Lien d'origine, pour une recette personnelle. */ link?: string; /** Ingrédients écrits librement par la propriétaire ; `ingredients` en est alors déduit. */ ingredients_text?: string | null; libre?: boolean; lignes?: { t: string; id?: string; name?: string; optional?: boolean }[] }
 const I = (id: string, name: string, place: Place, aisle: Aisle, img?: string, plural?: string): Ingredient => ({ id, name, place, aisle, img, plural });
 export const INGREDIENTS: Ingredient[] = [
   I('oeuf', 'Œuf', 'frigo', 'frais', undefined, 'Œufs'), I('lait', 'Lait', 'frigo', 'frais'), I('yaourt', 'Yaourt', 'frigo', 'frais', undefined, 'Yaourts'), I('fromage', 'Fromage râpé', 'frigo', 'frais'),

@@ -8,11 +8,13 @@ export function catalog(stock: StockRow[]): Ingredient[] {
 }
 /** Ingrédients obligatoires absents du stock. On ne connaît pas les quantités : on ne promet jamais qu'elles suffisent. */
 export const missing = (r: Recipe, have: Set<string>) => r.ingredients.filter((i) => !i.optional && !have.has(i.id)).map((i) => i.id);
+/** Recette dont tous les ingrédients notés sont en stock. Sans ingrédient noté, on n'affirme rien. */
+export const pret = (r: Recipe, have: Set<string>) => r.ingredients.length > 0 && !missing(r, have).length;
 export const totalPortions = (m: Pick<MenuRow, 'meals' | 'persons'>) => m.meals * m.persons;
 export const perBatch = (m: Pick<MenuRow, 'meals' | 'persons' | 'batches'>) => totalPortions(m) / m.batches;
 const CONV: Record<string, [string, number]> = { kg: ['g', 1000], g: ['g', 1], l: ['ml', 1000], cl: ['ml', 10], ml: ['ml', 1], 'c. à s.': ['ml', 15], 'c. à c.': ['ml', 5] };
 const nf = (n: number) => { const r = Math.round(n * 100) / 100, f = Math.floor(r), d = r - f; const s = Math.abs(d - 0.5) < 0.01 ? '½' : Math.abs(d - 0.25) < 0.01 ? '¼' : Math.abs(d - 0.75) < 0.01 ? '¾' : null; return s ? `${f || ''}${s}` : String(Math.round(r * 10) / 10).replace('.', ','); };
-const PL: Record<string, string> = { gousse: 'gousses', botte: 'bottes', 'boîte': 'boîtes', 'pincée': 'pincées', 'poignée': 'poignées' };
+const PL: Record<string, string> = { gousse: 'gousses', botte: 'bottes', 'boîte': 'boîtes', 'pincée': 'pincées', 'poignée': 'poignées', verre: 'verres', tasse: 'tasses', sachet: 'sachets', tranche: 'tranches', paquet: 'paquets' };
 export const fmtQty = (qty: number | null, unit: Unit | string) => qty === null ? (unit ? `1 ${unit}` : '') : `${nf(qty)}${unit ? ` ${qty > 1 ? PL[unit] ?? unit : unit}` : ''}`;
 export interface Need { id: string; amounts: { qty: number; unit: string }[]; from: string[] }
 export function needs(menu: MenuRow[], recipes: Recipe[]): Need[] {
@@ -21,9 +23,9 @@ export function needs(menu: MenuRow[], recipes: Recipe[]): Need[] {
     const r = recipes.find((x) => x.id === e.recipe_id); if (!r) continue;
     const k = totalPortions(e) / r.servings;
     for (const i of r.ingredients) {
-      if (i.optional || i.qty === null) continue;
+      if (i.optional || (i.qty === null && !r.libre)) continue;
       const [u, f] = CONV[i.unit] ?? [i.unit, 1], n = m.get(i.id) ?? { id: i.id, amounts: [], from: [] }, a = n.amounts.find((x) => x.unit === u);
-      if (a) a.qty += i.qty * k * f; else n.amounts.push({ qty: i.qty * k * f, unit: u });
+      if (i.qty === null) { /* sans quantité : le nom suffit */ } else if (a) a.qty += i.qty * k * f; else n.amounts.push({ qty: i.qty * k * f, unit: u });
       if (!n.from.includes(r.title)) n.from.push(r.title); m.set(i.id, n);
     }
   }
