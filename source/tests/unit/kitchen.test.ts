@@ -1,0 +1,13 @@
+import { expect, it } from 'vitest';
+import { INGREDIENTS, RECIPES } from '../../src/data/kitchen.ts';
+import { fmtNeed, missing, needs, perBatch, prepTasks, type MenuRow } from '../../src/lib/kitchen.ts';
+import { DOUAAS } from '../../src/data/douaas.ts';
+const e = (o: Partial<MenuRow>): MenuRow => ({ id: '1', recipe_id: 'ojja', date_from: '2026-12-28', date_to: '2026-12-28', meals: 1, persons: 2, batches: 1, ...o });
+const all = new Set(INGREDIENTS.map((i) => i.id));
+it('chaque recette n’utilise que des ingrédients du catalogue', () => { for (const r of RECIPES) for (const i of r.ingredients) expect(all.has(i.id), `${r.id}/${i.id}`).toBe(true); });
+it('ananas absent : aucune boisson à l’ananas en stock', () => { const h = new Set(all); expect(RECIPES.filter((r) => !missing(r, h).length).some((r) => r.id === 'ananas-banane')).toBe(true); h.delete('ananas'); expect(RECIPES.filter((r) => !missing(r, h).length).some((r) => r.ingredients.some((i) => i.id === 'ananas'))).toBe(false); });
+it('deux repas pour deux = quantités pour quatre', () => { const n = needs([e({ meals: 2 })], RECIPES); expect(fmtNeed(n.find((x) => x.id === 'oeuf')!)).toBe('8'); expect(fmtNeed(n.find((x) => x.id === 'tomate')!)).toBe('6'); });
+it('une fois pour quatre ≠ deux fois pour deux, mêmes courses', () => { const a = e({ meals: 2 }), b = e({ meals: 2, batches: 2 }); expect([perBatch(a), perBatch(b)]).toEqual([4, 2]); expect(needs([a], RECIPES)).toEqual(needs([b], RECIPES)); });
+it('additionne les unités compatibles sur la semaine', () => { const n = needs([e({ recipe_id: 'fraise-banane' }), e({ id: '2', recipe_id: 'mangue-yaourt' }), e({ id: '3' })], RECIPES); expect(fmtNeed(n.find((x) => x.id === 'lait')!)).toBe('35 cl'); expect(n.find((x) => x.id === 'sel')).toBeUndefined(); });
+it('préparations : gestes communs regroupés, quantités par recette', () => { const t = prepTasks([e({ recipe_id: 'riz-djerbien' }), e({ id: '2', recipe_id: 'tajine', meals: 2 })], RECIPES, INGREDIENTS); const h = t.filter((x) => x.id === 'hacher:persil'); expect(h).toHaveLength(1); expect(h[0].detail).toEqual([{ title: 'Riz djerbien', qty: '1 botte' }, { title: 'Tajine tunisien', qty: '1 botte' }]); });
+it('douaas : arabe vocalisé, traduction et référence', () => { for (const d of DOUAAS) { expect(d.ar).toMatch(/[\u064B-\u0652]/); expect(d.fr.length).toBeGreaterThan(5); expect(d.ref).toMatch(/^Coran · \d+:\d+/); } expect(new Set(DOUAAS.map((d) => d.id)).size).toBe(DOUAAS.length); });

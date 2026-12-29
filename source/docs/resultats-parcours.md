@@ -1,0 +1,30 @@
+- Réussi — Compte unique : inscription publique refusée, second compte refusé par la base
+- Réussi — Connexion : erreur claire, puis mot de passe oublié par e-mail
+- Réussi — Premier accès : prénom, étapes « Plus tard », premiers ingrédients
+- Réussi — Jour non renseigné : pas traité comme un repos, suggestions sans heure
+- Réussi — Import de planning : lecture locale, correction, rien d’écrit avant validation
+- Réussi — Import raté : message clair et calendrier manuel proposé
+- Réussi — Chevauchement de shifts signalé, puis corrigé
+- Réussi — Rappels serveur : aucun pendant le sommeil après minuit, aucun doublon
+- Réussi — Notification push : chiffrée, signée, reçue une seule fois
+- Réussi — Routine : cocher deux gestes, fermer, rouvrir, passer le reste sans perte
+- Réussi — Ananas décoché : disparaît aussitôt des suggestions
+- Réussi — Filtre « En stock » : masque les recettes à compléter
+- Réussi — Recette incomplète ajoutée volontairement : manquants dans les courses, préparations créées ; le jour est gardé
+- Réussi — Deux repas pour deux = quantités pour quatre ; remplacer garde l’ajout manuel
+- Réussi — Séance : pause, remplacement, sortie sans compter, reprise au même endroit
+- Réussi — Double appui sur Terminer : une seule progression
+- Réussi — Journée : passer, déplacer, changer de shift sans perdre ses choix
+- Réussi — Hors connexion : jamais annoncé comme enregistré, envoyé au retour du réseau
+- Réussi — Douaa : sens arabe, sélection, textes longs et contraste
+- Réussi — Jardin : fleur acquise, déplacée, retrouvée après reconnexion
+- Réussi — Accès interdit sans autorisation : 21 tables, écriture, photos, configuration serveur
+- Réussi — Tenue : météo du lieu et de l’heure de départ ; indisponibilité annoncée
+- Réussi — Recette personnelle avec photo privée
+- Réussi — Notifications refusées : les rappels restent dans la cloche
+- Réussi — 39 écrans à 375 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
+- Réussi — 39 écrans à 390 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
+- Réussi — Texte agrandi à 150 % : aucun débordement horizontal
+- Réussi — PWA : service worker actif, app ouverte sans réseau, manifeste valide
+- Réussi — Export puis effacement complet des données
+- Réussi — Aucune erreur JavaScript pendant les parcours
