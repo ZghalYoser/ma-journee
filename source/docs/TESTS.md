@@ -1,7 +1,7 @@
 # Tests
 
-- `npm test` : 21 tests unitaires (planning, sommeil, changement d'heure, rappels, cuisine, douaas). Résultat : 21 réussis.
-- Parcours : `docs/resultats-parcours.md`. 30 parcours dans Chromium, émulation iPhone, 375 et 390 px, contre un vrai PostgreSQL 16, GoTrue 2.170 et PostgREST 12.2, avec les fonctions exécutées par Deno. Résultat : 30 réussis.
+- `npm test` : 22 tests unitaires (planning, sommeil, changement d'heure, rappels, cuisine, douaas). Résultat : 22 réussis.
+- Parcours : `docs/resultats-parcours.md`. 32 parcours dans Chromium, émulation iPhone, 375 et 390 px, contre un vrai PostgreSQL 16, GoTrue 2.170 et PostgREST 12.2, avec les fonctions exécutées par Deno. Résultat : 32 réussis.
 
 Rejouer : placer les binaires `postgrest` et `auth/gotrue` dans `$STACK`, puis `bash scripts/stack.sh`, `DENO=… bash scripts/functions-local.sh`, construire avec `VITE_SUPABASE_URL=http://localhost:54321 VITE_SUPABASE_KEY=anon-test npx vite build`, et `NODE_TLS_REJECT_UNAUTHORIZED=0 npm run test:e2e`.
 
@@ -12,4 +12,4 @@ Rejouer : placer les binaires `postgrest` et `auth/gotrue` dans `$STACK`, puis `
 - **Photos** : règles d'accès installées dans Supabase ; l'envoi a été testé avec un stockage imité.
 - **Lecture du planning** : testée sur un tableau généré, pas sur ton planning réel.
 - **Vidéos YouTube** : quatre liens publics et intégrables au 29/12/2026 ; lecture dans l'app non vérifiée.
-- **Mouvements** : exercices classiques et consignes de sécurité usuelles, non relus par un professionnel.
+- **Mouvements** : exercices classiques et consignes de sécurité usuelles, non relus par un professionnel. Les gestes du visage et du cou ne prétendent pas réduire un double menton.

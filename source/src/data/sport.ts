@@ -1,11 +1,14 @@
 /** Poses en 2D (repère 400×260, sol à y=220). Les coudes et genoux sont calculés ; `f` = vue de face. */
 export interface Pose { hip: [number, number]; neck: [number, number]; head?: [number, number]; hands: [[number, number], [number, number]]; feet: [[number, number], [number, number]] }
-export interface Exercise { id: string; name: string; zones: Zone[]; cue: string; avoid: string; muscles: string; frames: Pose[]; bend?: { k?: [number, number]; e?: [number, number] }; period: number; view?: 'f'; gear?: 'halteres'; soft?: string; flat?: boolean }
-export type Zone = 'ventre' | 'taille' | 'fessiers' | 'jambes' | 'posture' | 'corps' | 'mobilite';
+export interface Exercise { id: string; name: string; zones: Zone[]; cue: string; avoid: string; muscles: string; frames: Pose[]; bend?: { k?: [number, number]; e?: [number, number] }; period: number; view?: 'f'; gear?: 'halteres'; face?: { view: 's' | 'f'; frames: FacePose[] }; soft?: string; flat?: boolean }
+/** Tête et cou : décalage, rotation, lèvres, mâchoire, zone sollicitée (0 à 1). */
+export interface FacePose { tx?: number; rot?: number; o?: number; wide?: number; jaw?: number; press?: number; turn?: number; fist?: number; zone?: number }
+export type Zone = 'visage' | 'ventre' | 'taille' | 'fessiers' | 'jambes' | 'posture' | 'corps' | 'mobilite';
 export const ZONES: { id: Zone; label: string; img: string }[] = [
-  { id: 'ventre', label: 'Ventre', img: 'ventre' }, { id: 'taille', label: 'Taille', img: 'taille' }, { id: 'posture', label: 'Posture', img: 'posture' }, { id: 'fessiers', label: 'Fessiers', img: 'fessiers' }, { id: 'jambes', label: 'Jambes', img: 'jambes' }, { id: 'corps', label: 'Corps entier', img: 'corps' }, { id: 'mobilite', label: 'Mobilité', img: 'mobilite' },
+  { id: 'ventre', label: 'Ventre', img: 'ventre' }, { id: 'taille', label: 'Taille', img: 'taille' }, { id: 'posture', label: 'Posture', img: 'posture' }, { id: 'fessiers', label: 'Fessiers', img: 'fessiers' }, { id: 'jambes', label: 'Jambes', img: 'jambes' }, { id: 'corps', label: 'Corps entier', img: 'corps' }, { id: 'mobilite', label: 'Mobilité', img: 'mobilite' }, { id: 'visage', label: 'Visage et cou', img: 'ex-posture' },
 ];
 const P = (hip: Pose['hip'], neck: Pose['neck'], hands: Pose['hands'], feet: Pose['feet'], head?: Pose['head']): Pose => ({ hip, neck, hands, feet, head });
+const F = (id: string, name: string, cue: string, avoid: string, muscles: string, period: number, view: 's' | 'f', frames: FacePose[]): Exercise => ({ id, name, zones: ['visage'], cue, avoid, muscles, period, frames: [], face: { view, frames } });
 export const EXERCISES: Exercise[] = [
   { id: 'pont', name: 'Pont fessier', zones: ['fessiers', 'posture'], cue: 'Soulève le bassin en expirant, redescends lentement.', avoid: 'Ne creuse pas le bas du dos.', muscles: 'Fessiers et ischio-jambiers', period: 4, bend: { k: [1, 1], e: [1, 1] },
     frames: [P([205,206],[125,206],[[190,214],[190,214]],[[256,214],[262,214]],[97,203]), P([208,152],[127,201],[[194,214],[194,214]],[[256,214],[262,214]],[98,204])] },
@@ -43,23 +46,50 @@ export const EXERCISES: Exercise[] = [
     frames: [P([140,204],[146,126],[[208,164],[204,168]],[[244,210],[238,212]],[150,98]), P([140,204],[194,150],[[246,194],[242,196]],[[244,210],[238,212]],[220,138])] },
   { id: 'marche', name: 'Marche sur place', zones: ['corps', 'jambes'], cue: 'Lève un genou puis l’autre, balance les bras en douceur.', avoid: 'Pose les pieds sans bruit.', muscles: 'Tout le corps', period: 2.4, bend: { k: [1, 1], e: [-1, -1] }, flat: true,
     frames: [P([200,108],[202,34],[[236,76],[176,94]],[[204,214],[232,168]],[206,7]), P([200,108],[202,34],[[180,94],[234,76]],[[234,168],[198,214]],[206,7])] },
+  { id: 'coteface', name: 'Jambe sur le côté', zones: ['fessiers', 'jambes'], cue: 'Debout, écarte une jambe tendue puis ramène-la. Change de côté.', avoid: 'Garde le buste droit, tiens-toi à un mur si besoin.', muscles: 'Extérieur des hanches et fessiers', period: 6, view: 'f', flat: true, bend: { e: [-1, 1] },
+    frames: [P([200, 108], [200, 34], [[164, 108], [236, 108]], [[188, 214], [212, 214]], [200, 7]), P([198, 108], [194, 35], [[154, 108], [228, 108]], [[188, 214], [272, 188]], [191, 8]), P([200, 108], [200, 34], [[164, 108], [236, 108]], [[188, 214], [212, 214]], [200, 7]), P([202, 108], [206, 35], [[172, 108], [246, 108]], [[128, 188], [212, 214]], [209, 8])] },
+  { id: 'pontmarche', name: 'Pont en marchant', zones: ['fessiers', 'ventre'], cue: 'Bassin levé, décolle un pied puis l’autre, sans bouger le bassin.', avoid: 'Redescends si le bas du dos tire.', muscles: 'Fessiers et abdominaux profonds', soft: 'pont', period: 6, bend: { k: [1, 1], e: [1, 1] },
+    frames: [P([208, 152], [127, 201], [[194, 214], [194, 214]], [[256, 214], [262, 214]], [98, 204]), P([208, 152], [127, 201], [[194, 214], [194, 214]], [[266, 150], [262, 214]], [98, 204]), P([208, 152], [127, 201], [[194, 214], [194, 214]], [[256, 214], [262, 214]], [98, 204]), P([208, 152], [127, 201], [[194, 214], [194, 214]], [[256, 214], [270, 150]], [98, 204])] },
+  { id: 'pompes', name: 'Pompes sur les genoux', zones: ['corps'], cue: 'Descends la poitrine vers le tapis, puis repousse le sol.', avoid: 'Garde une ligne droite des épaules aux genoux.', muscles: 'Poitrine, bras et centre du corps', soft: 'planche', period: 4, bend: { k: [-1, -1], e: [1, 1] },
+    frames: [P([214, 184], [140, 146], [[140, 214], [134, 214]], [[306, 184], [300, 188]], [113, 134]), P([212, 196], [130, 184], [[138, 214], [132, 214]], [[306, 184], [300, 188]], [102, 180])] },
+  { id: 'nageuse', name: 'Extension du dos', zones: ['posture', 'corps'], cue: 'Sur le ventre, décolle doucement la poitrine et les jambes.', avoid: 'Regarde le tapis pour garder la nuque longue.', muscles: 'Dos et fessiers', soft: 'birddog', period: 5, bend: { k: [-1, -1], e: [1, 1] },
+    frames: [P([210, 206], [130, 204], [[72, 212], [68, 212]], [[320, 211], [316, 211]], [102, 205]), P([210, 206], [133, 188], [[70, 178], [66, 180]], [[320, 193], [316, 197]], [106, 182])] },
+  { id: 'ciseaux', name: 'Ciseaux lents', zones: ['ventre', 'jambes'], cue: 'Sur le dos, jambes levées, descends une jambe puis l’autre.', avoid: 'Descends moins bas si ton dos se creuse.', muscles: 'Bas des abdominaux', soft: 'bug', period: 6, bend: { k: [1, 1], e: [1, 1] },
+    frames: [P([210, 206], [130, 206], [[196, 214], [196, 214]], [[236, 102], [300, 150]], [102, 203]), P([210, 206], [130, 206], [[196, 214], [196, 214]], [[300, 150], [236, 102]], [102, 203])] },
+  { id: 'talonsfesses', name: 'Talons fesses', zones: ['jambes', 'corps'], cue: 'Debout, ramène un talon vers la fesse, puis l’autre.', avoid: 'Garde les genoux proches l’un de l’autre.', muscles: 'Arrière des cuisses', soft: 'marche', period: 2.6, bend: { k: [1, 1], e: [-1, -1] }, flat: true,
+    frames: [P([200, 108], [204, 34], [[236, 80], [186, 104]], [[204, 214], [150, 166]], [208, 7]), P([200, 108], [204, 34], [[186, 104], [236, 80]], [[150, 166], [198, 214]], [208, 7])] },
+  { id: 'fentecote', name: 'Fente latérale', zones: ['jambes', 'fessiers', 'taille'], cue: 'Plie une jambe sur le côté, l’autre reste tendue. Reviens et change.', avoid: 'Le genou suit la direction du pied.', muscles: 'Cuisses et fessiers', soft: 'coteface', period: 6, view: 'f', flat: true, bend: { k: [-1, 1], e: [-1, 1] },
+    frames: [P([200, 114], [200, 40], [[186, 84], [214, 84]], [[146, 214], [254, 214]], [200, 13]), P([164, 142], [166, 68], [[152, 112], [180, 112]], [[146, 214], [254, 214]], [167, 41]), P([200, 114], [200, 40], [[186, 84], [214, 84]], [[146, 214], [254, 214]], [200, 13]), P([236, 142], [234, 68], [[220, 112], [248, 112]], [[146, 214], [254, 214]], [233, 41])] },
+  { id: 'cobra', name: 'Ouverture du buste', zones: ['mobilite', 'posture'], cue: 'Sur le ventre, pousse dans les mains et ouvre doucement la poitrine.', avoid: 'Garde les épaules loin des oreilles.', muscles: 'Avant du corps et dos', soft: 'chatvache', period: 8, bend: { k: [-1, -1], e: [1, 1] },
+    frames: [P([214, 206], [134, 202], [[142, 214], [138, 214]], [[324, 211], [320, 211]], [106, 204]), P([214, 206], [149, 157], [[140, 214], [136, 214]], [[324, 211], [320, 211]], [132, 134])] },
+  { id: 'chien', name: 'Dos long, bassin haut', zones: ['mobilite', 'corps'], cue: 'Depuis les quatre appuis, lève le bassin et allonge le dos.', avoid: 'Garde les genoux un peu pliés si l’arrière des jambes tire.', muscles: 'Dos, épaules et arrière des jambes', soft: 'enfant', period: 8, bend: { k: [-1, -1], e: [1, 1] },
+    frames: [P([232, 156], [152, 142], [[118, 214], [112, 214]], [[286, 211], [280, 211]], [124, 138]), P([224, 122], [157, 168], [[104, 214], [98, 214]], [[270, 214], [264, 214]], [138, 186])] },
+  { id: 'biceps', name: 'Flexion des bras', zones: ['corps', 'posture'], gear: 'halteres', cue: 'Coudes près du corps, monte les haltères puis redescends lentement.', avoid: 'Ne balance pas le buste.', muscles: 'Avant des bras', soft: 'ange', period: 4, bend: { k: [1, 1], e: [-1, -1] }, flat: true,
+    frames: [P([200, 108], [204, 34], [[214, 112], [208, 112]], [[204, 214], [198, 214]], [208, 7]), P([200, 108], [204, 34], [[226, 54], [220, 56]], [[204, 214], [198, 214]], [208, 7])] },
+  F('menton', 'Menton rentré', 'Assise bien droite, recule la tête sans la baisser, tiens trois secondes, relâche.', 'Regarde droit devant toi, sans pencher la tête.', 'Muscles profonds du cou', 5, 's', [{}, { tx: -17, zone: 1 }]),
+  F('ciel', 'Bisou au plafond', 'Regarde doucement vers le haut, avance les lèvres comme pour un bisou.', 'Monte moins haut si ta nuque te gêne.', 'Avant du cou et lèvres', 6, 's', [{}, { rot: -26, o: 1, zone: 1 }]),
+  F('langue', 'Langue au palais', 'Bouche fermée, presse la langue contre le palais, tiens, puis relâche.', 'Garde les dents desserrées.', 'Dessous du menton', 5, 's', [{ press: 0 }, { press: 1, zone: 1 }]),
+  F('poing', 'Résistance douce', 'Pose le poing sous le menton et ouvre la bouche contre une légère résistance.', 'Appuie très légèrement. Évite ce geste si ta mâchoire est sensible.', 'Dessous du menton et mâchoire', 5, 's', [{ fist: 1 }, { fist: 1, jaw: 0.8, zone: 1 }]),
+  F('voyelles', 'O et É', 'Forme un grand O, puis un É en étirant les lèvres.', 'Garde le front et les épaules détendus.', 'Tour de la bouche et joues', 4, 'f', [{ o: 1 }, { wide: 1 }]),
+  F('couincline', 'Oreille vers l’épaule', 'Penche la tête d’un côté, respire, puis de l’autre.', 'Laisse les épaules basses, sans tirer avec la main.', 'Côtés du cou', 9, 'f', [{}, { rot: -20 }, {}, { rot: 20 }]),
+  F('coutourne', 'Regard sur le côté', 'Tourne la tête lentement d’un côté, puis de l’autre.', 'Reste dans une amplitude confortable.', 'Rotation du cou', 8, 'f', [{}, { turn: -1 }, {}, { turn: 1 }]),
 ];
 export const exercise = (id: string) => EXERCISES.find((e) => e.id === id) ?? EXERCISES[0];
 export interface Step { ex: string; work: number; rest: number }
 export interface Program { id: string; title: string; zone: Zone; sub: string; minutes: number; img: string; steps: Step[] }
-const TITLES: Record<Zone, [string, string, string]> = { ventre: ['Pilates doux', 'Ventre et posture', 'sport-hero'], taille: ['Taille et souplesse', 'Obliques et mobilité', 'taille'], posture: ['Posture', 'Dos et épaules', 'posture'], fessiers: ['Fessiers', 'Fessiers et arrière des cuisses', 'fessiers'], jambes: ['Jambes', 'Cuisses et mollets', 'jambes'], corps: ['Corps entier', 'Renforcement global', 'corps'], mobilite: ['Étirements', 'Mobilité et relâchement', 'etirement'] };
+const TITLES: Record<Zone, [string, string, string]> = { visage: ['Visage et cou', 'Menton, cou et posture de la tête', 'ex-posture'], ventre: ['Pilates doux', 'Ventre et posture', 'sport-hero'], taille: ['Taille et souplesse', 'Obliques et mobilité', 'taille'], posture: ['Posture', 'Dos et épaules', 'posture'], fessiers: ['Fessiers', 'Fessiers et arrière des cuisses', 'fessiers'], jambes: ['Jambes', 'Cuisses et mollets', 'jambes'], corps: ['Corps entier', 'Renforcement global', 'corps'], mobilite: ['Étirements', 'Mobilité et relâchement', 'etirement'] };
 /** Compose une séance dont la durée totale correspond à la demande : 40 s d'effort, 20 s de repos ; tours répétés si besoin. */
 export function buildProgram(zone: Zone, minutes = 10, energy: 'douce' | 'normale' = 'normale', gear = false): Program {
   let pool = EXERCISES.filter((e) => e.zones.includes(zone) && (!e.gear || gear));
   if (gear) pool = pool.filter((e) => e.id !== 'squat' || !pool.some((x) => x.id === 'squat-haltere'));
   if (energy === 'douce') pool = pool.map((e) => (e.soft && !pool.some((x) => x.id === e.soft) ? exercise(e.soft) : e)).filter((e, i, a) => !e.soft && a.indexOf(e) === i);
-  const extra = (zone === 'mobilite' ? ['ange', 'inclinaison'] : ['bug', 'pont', 'birddog', 'ange', 'mollets']).map(exercise);
+  const face = zone === 'visage', extra = face ? [] : (zone === 'mobilite' ? ['ange', 'inclinaison'] : ['bug', 'pont', 'birddog', 'ange', 'mollets']).map(exercise);
   for (const e of extra) if (pool.length < 4 && !pool.includes(e)) pool.push(e);
-  const work = energy === 'douce' ? 30 : 40, rest = 60 - work, end = exercise('enfant'), close = zone !== 'mobilite' && minutes >= 5;
+  const work = energy === 'douce' ? 30 : 40, rest = 60 - work, end = exercise('enfant'), close = zone !== 'mobilite' && !face && minutes >= 5;
   const n = close ? minutes - 1 : minutes, steps: Step[] = Array.from({ length: n }, (_, i) => ({ ex: pool[i % pool.length].id, work, rest }));
   if (close) steps.push({ ex: end.id, work: 60, rest: 0 }); else if (steps.length) { const l = steps[steps.length - 1]; l.work += l.rest; l.rest = 0; }
   const [title, sub, img] = TITLES[zone];
-  return { id: `${zone}-${minutes}-${energy}${gear ? '-h' : ''}`, title: energy === 'douce' && zone !== 'mobilite' ? `${title} en douceur`.replace('doux en douceur', 'tout doux') : title, zone, sub, minutes, img, steps };
+  return { id: `${zone}-${minutes}-${energy}${gear ? '-h' : ''}`, title: energy === 'douce' && zone !== 'mobilite' && !face ? `${title} en douceur`.replace('doux en douceur', 'tout doux') : title, zone, sub, minutes, img, steps };
 }
 /** Rotation hebdomadaire ; un jour de repos est prévu par défaut le vendredi. */
 export const WEEK_ZONES: Zone[] = ['corps', 'ventre', 'posture', 'fessiers', 'taille', 'jambes', 'mobilite'];

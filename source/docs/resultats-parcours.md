@@ -15,15 +15,17 @@
 - Réussi — Séance : pause, remplacement, sortie sans compter, reprise au même endroit
 - Réussi — Double appui sur Terminer : une seule progression
 - Réussi — Journée : passer, déplacer, changer de shift sans perdre ses choix
+- Réussi — Checklists : créer, cocher, quotidienne remise à zéro le lendemain
+- Réussi — Séance visage : comptée en beauté, sans valider le sport du jour
 - Réussi — Hors connexion : jamais annoncé comme enregistré, envoyé au retour du réseau
 - Réussi — Douaa : sens arabe, sélection, textes longs et contraste
 - Réussi — Jardin : fleur acquise, déplacée, retrouvée après reconnexion
-- Réussi — Accès interdit sans autorisation : 21 tables, écriture, photos, configuration serveur
+- Réussi — Accès interdit sans autorisation : 22 tables, écriture, photos, configuration serveur
 - Réussi — Tenue : météo du lieu et de l’heure de départ ; indisponibilité annoncée
 - Réussi — Recette personnelle avec photo privée
 - Réussi — Notifications refusées : les rappels restent dans la cloche
-- Réussi — 39 écrans à 375 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
-- Réussi — 39 écrans à 390 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
+- Réussi — 42 écrans à 375 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
+- Réussi — 42 écrans à 390 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
 - Réussi — Texte agrandi à 150 % : aucun débordement horizontal
 - Réussi — PWA : service worker actif, app ouverte sans réseau, manifeste valide
 - Réussi — Export puis effacement complet des données

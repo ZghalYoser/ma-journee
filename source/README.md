@@ -25,7 +25,7 @@ Aucune IA payante, aucun traceur, aucun service activé avec facturation.
 ```bash
 npm install
 npm run dev            # développement (créer .env.local avec les deux variables de .env.production)
-npm test               # 21 tests unitaires
+npm test               # 22 tests unitaires
 npm run build          # production, dans dist/
 VITE_DEMO=1 npm run build   # aperçu sans serveur
 ```
