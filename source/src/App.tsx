@@ -12,7 +12,7 @@ import { Import, Month, ShiftScreen } from './screens/planning.tsx';
 import { Confid, Credits, MesImages, Favoris, Horaires, Moi, Notifs, Preferences, Profil } from './screens/profil.tsx';
 import { Beaute, BienEtre, Motivation, Checklist, DouaaScreen, Elegance, Exo, IdeaScreen, Rituels, Seance, Sport, ZoneScreen } from './screens/rituels.tsx';
 import { AjouterPlat, Courses, Cuisine, Editeur, Fiche, Menu, Prepa, Recettes, Smoothies, Stock } from './screens/cuisine.tsx';
-import { ListeScreen, Listes } from './screens/listes.tsx';
+import { Bilan } from './screens/bilan.tsx';
 import { Jardin, Recompenses } from './screens/jardin.tsx';
 import { today } from './lib/domain.ts';
 function View() {
@@ -22,7 +22,7 @@ function View() {
   if (a === 'planning') { if (b === 'mois') return <Month />; if (b === 'import') return <Import />; if (b === 'shift') return <ShiftScreen key={path} d={/^\d{4}-\d\d-\d\d$/.test(q.get('d') ?? '') ? q.get('d')! : today()} />; return <Home />; }
   if (a === 'jardin') return b === 'recompenses' ? <Recompenses /> : <Jardin />;
   if (a === 'profil') { switch (b) { case 'moi': return <Moi />; case 'horaires': return <Horaires />; case 'preferences': return <Preferences />; case 'favoris': return <Favoris />; case 'notifications': return <Notifs />; case 'confidentialite': return <Confid />; case 'images': return <MesImages />; case 'credits': return <Credits />; default: return <Profil />; } }
-  if (a === 'listes') return b ? <ListeScreen key={b} id={b} /> : <Listes />;
+  if (a === 'bilan') return <Bilan />;
   if (a === 'rappels') return <Bell />; return <Home />;
 }
 function Ready() {

@@ -1,0 +1,4 @@
+export interface Act { universe: string; date: string }
+const T: Record<string, (n: number) => string> = { sport: (n) => `Tu as bougé ${n} fois.`, beaute: (n) => `Tu as pris soin de toi ${n} fois.`, cuisine: (n) => `Tu as cuisiné ${n} fois.`, spirituel: (n) => `Tu as gardé ${n} moment${n > 1 ? 's' : ''} spirituel${n > 1 ? 's' : ''}.`, perso: (n) => `Tu t’es offert ${n} moment${n > 1 ? 's' : ''} rien que pour toi.` };
+/** Raconte la semaine sans note, sans comparaison et sans reproche. */
+export function raconte(l: Act[], semaine: string[]): string[] { const s = l.filter((a) => semaine.includes(a.date)), n = (u: string) => s.filter((a) => a.universe === u).length, o = Object.keys(T).map((u) => [u, n(u)] as const).filter(([, x]) => x).sort((a, b) => b[1] - a[1]).map(([u, x]) => T[u](x)); return o.length ? o : ['Une semaine calme. Se reposer, ça compte aussi.']; }

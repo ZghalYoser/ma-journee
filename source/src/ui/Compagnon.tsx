@@ -5,7 +5,7 @@ import { AFFIRMATIONS, daily } from '../data/wellbeing.ts';
 import { motDuMoment, OU, PRESENTATIONS, salut, type Etat, type Humeur } from '../lib/compagnon.ts';
 import { ctxOf, dayItems, setItem, setSettings, today, useNow, useRecipes, useHave, useSettings } from '../lib/domain.ts';
 import { pret } from '../lib/kitchen.ts';
-import { left, type Liste } from '../screens/listes.tsx';
+import { resteAFaire } from '../screens/listes.tsx';
 import { manque, type Piece } from '../lib/tenues.ts';
 import { go } from '../lib/router.ts';
 import { getState, toast, useStore } from '../lib/store.ts';
@@ -26,7 +26,7 @@ export const nomDe = (c: { nom?: string }) => c.nom || 'Petit Bout';
 function useEtat(): Etat {
   const s = useStore(), n = useNow(), sh = (d: string) => (s.rows.shifts as unknown as Shift[]).find((x) => x.date === d), { ctx } = ctxOf(s), hier = shiftInterval(sh(addDays(n.date, -1))), cur = sh(n.date), i = shiftInterval(cur), it = dayItems(n.date, s).filter((x) => x.status !== 'skipped'), act = it.filter((x) => x.status === 'active' && x.kind !== 'douaa'), dem = sh(addDays(n.date, 1));
   const p = act.filter((x) => x.min !== null && x.min + x.dur > n.min).sort((a, b) => a.min! - b.min!)[0] ?? act.find((x) => x.min === null) ?? null, nuit = hier && hier.b > 1440 ? hier.b - 1440 : 0;
-  return { ...n, dort: inSleep(n.date, n.min, ctx) || inSleep(addDays(n.date, -1), n.min + 1440, ctx), travail: nuit && n.min < nuit ? { a: 0, b: nuit } : i, repos: cur?.kind === 'repos', sortDeNuit: nuit >= 180 && n.min >= nuit && n.min < 840, horaire: !!cur, prochain: p && { t: p.title, min: p.min, r: routeDe(p) }, faits: it.filter((x) => x.status === 'done').length, demainTravail: !!shiftInterval(dem), tenuePrete: !manque(s.rows.clothes as unknown as Piece[], null), tenueChoisie: s.rows.outfit_choices.some((c) => c.id === addDays(n.date, 1)), todo: s.rows.lists.reduce((a, l) => a + left(l as unknown as Liste, n.date), 0) };
+  return { ...n, dort: inSleep(n.date, n.min, ctx) || inSleep(addDays(n.date, -1), n.min + 1440, ctx), travail: nuit && n.min < nuit ? { a: 0, b: nuit } : i, repos: cur?.kind === 'repos', sortDeNuit: nuit >= 180 && n.min >= nuit && n.min < 840, horaire: !!cur, prochain: p && { t: p.title, min: p.min, r: routeDe(p) }, faits: it.filter((x) => x.status === 'done').length, demainTravail: !!shiftInterval(dem), tenuePrete: !manque(s.rows.clothes as unknown as Piece[], null), tenueChoisie: s.rows.outfit_choices.some((c) => c.id === addDays(n.date, 1)), todo: resteAFaire(s.rows.lists) };
 }
 const vu = (id: string) => { const c = (getState().rows.settings[0]?.compagnon ?? {}) as { vus?: string[] }; setSettings({ compagnon: { ...c, vus: [...(c.vus ?? []), id] } }); };
 const Bulle = ({ h, children, onTap, nom }: { h: Humeur; children: ReactNode; onTap: () => void; nom: string }) => <section className="compagnon" aria-label={nom}><button type="button" className="perso" aria-label={`Parler à ${nom}`} onClick={onTap}><Bouton h={h} /></button><div className="bulle">{children}</div></section>;

@@ -15,7 +15,6 @@
 - Réussi — Séance : pause, remplacement, sortie sans compter, reprise au même endroit
 - Réussi — Double appui sur Terminer : une seule progression
 - Réussi — Journée : passer, déplacer, changer de shift sans perdre ses choix
-- Réussi — Checklists : créer, cocher, quotidienne remise à zéro le lendemain
 - Réussi — Séance visage : comptée en beauté, sans valider le sport du jour
 - Réussi — Motivation : raison personnelle, envie de la semaine, fiche « Comment faire »
 - Réussi — Hors connexion : jamais annoncé comme enregistré, envoyé au retour du réseau
@@ -29,6 +28,9 @@
 - Réussi — Ingrédients libres : texte gardé tel quel, produits inconnus dans les courses puis en stock ; nom seul accepté
 - Réussi — Cuisine : un seul mur, recherche « pasta » et « couscous », à classer, onglets
 - Réussi — Compagnon : se présente, guide, allège la journée, se renomme et se masque ; quatre onglets et un seul +
+- Réussi — À faire : écrire, cocher, effacer, annuler, retrouver après rechargement
+- Réussi — Défilement : libre après une fenêtre, en haut sur une nouvelle page, retrouvé au retour
+- Réussi — Coach : décompte, encouragements, musique, bilan de la semaine
 - Réussi — Notifications refusées : les rappels restent dans la cloche
 - Réussi — 45 écrans à 375 px : aucun débordement, cibles d’au moins 44 px, boutons nommés
 - Réussi — 45 écrans à 390 px : aucun débordement, cibles d’au moins 44 px, boutons nommés

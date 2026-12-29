@@ -1,6 +1,6 @@
 import { CompagnonBtn } from './Compagnon.tsx';
 import { useEffect, useId, useRef, useState, type CSSProperties, type InputHTMLAttributes, type ReactNode } from 'react';
-import { back, go, useRoute } from '../lib/router.ts';
+import { placer, back, go, useRoute } from '../lib/router.ts';
 import { clearToast, deletePhoto, DEMO, getState, photoUrl, remove, retry, save, toast, uploadPhoto, useRows, useStore } from '../lib/store.ts';
 import { useFav } from '../lib/domain.ts';
 import { Icon } from './icons.tsx';
@@ -25,7 +25,7 @@ export function IconBtn({ n, label, onClick, active, fill, className }: { n: str
 export function Fav({ type, id, label }: { type: string; id: string; label: string }) { const on = useFav(type, id); return <IconBtn n="coeur" fill={on} active={on} className="fav" label={on ? 'Retirer des favoris' : 'Ajouter aux favoris'} onClick={() => (on ? remove('favorites', `${type}:${id}`) : save('favorites', { id: `${type}:${id}`, type, ref: id, label }))} />; }
 export function Screen({ title, sub, parent = '/', right, children, noBack, className }: { title: string; sub?: ReactNode; parent?: string; right?: ReactNode; children: ReactNode; noBack?: boolean; className?: string }) {
   const h = useRef<HTMLHeadingElement>(null), { path } = useRoute();
-  useEffect(() => { document.title = `${title} · Dear Me`; h.current?.focus({ preventScroll: true }); scrollTo(0, 0); }, [path.split('?')[0]]);
+  useEffect(() => { document.title = `${title} · Dear Me`; h.current?.focus({ preventScroll: true }); placer(); }, [path.split('?')[0]]);
   return <main className={cx('screen', className)}><header className="top"><div className="side">{noBack ? <CompagnonBtn /> : <IconBtn n="retour" label="Retour" onClick={() => back(parent)} />}</div><div className="ttl"><h1 ref={h} tabIndex={-1}>{title}</h1>{sub && <p>{sub}</p>}</div><div className="side end">{right}</div></header><Status />{children}</main>;
 }
 export function Status() {
@@ -45,7 +45,7 @@ export function CheckRow({ on, label, icon, onChange, sub, square, thumb, end, s
 }
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const r = useRef<HTMLDialogElement>(null), id = useId();
-  useEffect(() => { const d = r.current!; if (!d.open) d.showModal(); document.body.style.overflow = 'hidden'; return () => { document.body.style.overflow = ''; }; }, []);
+  useEffect(() => { const d = r.current!; if (!d.open) d.showModal(); return () => d.close(); }, []);
   return <dialog ref={r} className="sheet" aria-labelledby={id} onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => e.target === r.current && onClose()}><div className="in"><header><h2 id={id}>{title}</h2><IconBtn n="croix" label="Fermer" onClick={onClose} /></header>{children}</div></dialog>;
 }
 export function Field({ label, hint, ...p }: { label: string; hint?: string } & InputHTMLAttributes<HTMLInputElement>) { const id = useId(); return <div className="field"><label htmlFor={id}>{label}</label><input id={id} {...p} />{hint && <small>{hint}</small>}</div>; }

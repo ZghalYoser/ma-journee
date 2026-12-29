@@ -10,5 +10,6 @@ export function loadCtx(settings: any, shifts: Shift[], events: PersonalEvent[],
   const ctx: Ctx = { settings: planSettings(settings), events, shifts: Object.fromEntries(shifts.map((s) => [s.date, s])) };
   const reminderPrefs = DEFAULT_REMINDERS.map((d) => ({ ...d, ...(prefs.find((p) => p.id === d.id) ?? {}) }));
   const weekDone = (d: ISO) => { const w = weekOf(d), f = (l: string) => lists.find((x) => x.list === l && x.finished && x.date >= w[0] && x.date <= w[6])?.date ?? null; return { shower: f('shower'), batch: f('batch') }; };
-  return { ctx, reminderPrefs, weekDone };
+  const k = settings?.compagnon ?? {}, nom: string | undefined = k.cache ? undefined : k.nom || 'Petit Bout';
+  return { ctx, reminderPrefs, weekDone, nom };
 }

@@ -39,7 +39,7 @@ Deno.serve({ port: Number(Deno.env.get('LOCAL_PORT') ?? 8000) }, async (req) => 
       if (!data?.user) return json({ error: 'non autorisée' }, 401);
       const b = await req.json().catch(() => ({}));
       if (b.action === 'cle') return json({ publicKey: (await vapid()).publicKey });
-      if (b.action === 'essai') return json({ status: await send(data.user.id, { title: 'Dear Me', body: 'Tes rappels arrivent bien ici.', url: '#/profil/notifications', tag: 'essai' }) });
+      if (b.action === 'essai') return json({ status: await send(data.user.id, { title: 'Petit Bout', body: 'Coucou, c’est moi. Je t’écrirai ici.', url: '#/profil/notifications', tag: 'essai' }) });
       return json({ error: 'action inconnue' }, 400);
     }
     const secret = must(await sb.rpc('config_lire', { p_cle: 'cron_secret' }));
@@ -51,8 +51,8 @@ Deno.serve({ port: Number(Deno.env.get('LOCAL_PORT') ?? 8000) }, async (req) => 
       const now = localNow(u.timezone, at), from = addDays(now.date, -8), to = addDays(now.date, 8);
       const get = async (t: string, dated = true) => { let q = sb.from(t).select('*').eq('user_id', u.user_id); if (dated) q = q.gte('date', from).lte('date', to); return must(await q); };
       const [shifts, events, rows, prefs, lists] = await Promise.all([get('shifts'), get('events'), get('day_items'), get('reminders', false), get('checklists')]);
-      const { ctx, reminderPrefs, weekDone } = loadCtx(u, shifts, events, prefs, lists);
-      const due = dueNow(now, (d) => remindersFor(d, reminderPrefs, mergeDay(d, propose(d, ctx, weekDone(d)), rows), ctx));
+      const { ctx, reminderPrefs, weekDone, nom } = loadCtx(u, shifts, events, prefs, lists);
+      const due = dueNow(now, (d) => remindersFor(d, reminderPrefs, mergeDay(d, propose(d, ctx, weekDone(d)), rows), ctx, nom));
       for (const r of due) {
         const ins = must(await sb.from('notifications').upsert({ user_id: u.user_id, id: r.id, category: r.category, title: r.title, body: r.body, url: r.url, due_at: at.toISOString() }, { onConflict: 'user_id,id', ignoreDuplicates: true }).select('id'));
         if (!ins.length) continue; // déjà traité

@@ -11,8 +11,8 @@ export function motDuMoment(e: Etat): Mot {
   if (!e.horaire) return { t: 'Je ne connais pas encore ton horaire d’aujourd’hui. Tu me le donnes ?', h: 'content', a: { l: 'Donner mon horaire', r: `/planning/shift?d=${e.date}` } };
   if (e.min >= 1080 && e.demainTravail && e.tenuePrete && !e.tenueChoisie) return { t: 'J’ai une idée de tenue pour demain. On regarde ?', h: 'joie', a: { l: 'Voir ma tenue', r: '/rituels/elegance' } };
   if (e.travail && e.min < e.travail.a && e.travail.a - e.min <= 120) return { t: `Tu commences à ${fmtH(e.travail.a)}. Prépare-toi tranquillement.`, h: 'content' };
-  if (e.prochain) return { t: `${e.faits ? `Déjà ${e.faits} chose${e.faits > 1 ? 's' : ''} de faite${e.faits > 1 ? 's' : ''}, bravo. ` : ''}${e.prochain.min === null ? 'Quand tu veux' : `À ${fmtH(e.prochain.min)}`} : ${e.prochain.t}.`, h: e.faits ? 'joie' : 'content', a: e.prochain.r ? { l: 'On y va', r: e.prochain.r } : undefined };
-  if (e.todo) return { t: `Il reste ${e.todo} chose${e.todo > 1 ? 's' : ''} dans tes checklists, si tu as envie.`, h: 'content', a: { l: 'Voir mes checklists', r: '/listes' } };
+  if (e.prochain) return { t: `${e.faits ? `Déjà ${e.faits} chose${e.faits > 1 ? 's' : ''} de faite${e.faits > 1 ? 's' : ''}, bravo. ` : ''}${e.prochain.min === null ? 'Quand tu veux' : `À ${fmtH(e.prochain.min)}`}\u00a0: ${e.prochain.t}.`, h: e.faits ? 'joie' : 'content', a: e.prochain.r ? { l: 'On y va', r: e.prochain.r } : undefined };
+  if (e.todo) return { t: `Il reste ${e.todo} chose${e.todo > 1 ? 's' : ''} dans ta liste, si tu as envie.`, h: 'content' };
   return { t: e.repos ? 'Rien d’autre aujourd’hui. Profite de ton repos.' : 'Rien d’autre de prévu. Ce temps est à toi.', h: 'joie' };
 }
 export const PRESENTATIONS: Record<string, string> = {
@@ -21,4 +21,4 @@ export const PRESENTATIONS: Record<string, string> = {
   dressing: 'Ici, ce que tu portes. Ajoute tes vêtements, et je compose ta tenue de demain avec.',
 };
 /** Pour retrouver n'importe quoi en un geste. */
-export const OU: [string, string, string][] = [['calendrier', 'Mes horaires de travail', '/planning/mois'], ['liste', 'Mes checklists', '/listes'], ['tenue', 'Mes vêtements', '/rituels/dressing'], ['chariot', 'Mes courses', '/cuisine/courses'], ['marmite', 'Mon menu de la semaine', '/cuisine/menu'], ['motivation', 'Ma motivation', '/rituels/motivation'], ['pousse', 'Mon jardin', '/jardin'], ['coeur', 'Mes favoris', '/profil/favoris'], ['cloche', 'Mes rappels', '/profil/notifications'], ['image', 'Changer les images', '/profil/images']];
+export const OU: [string, string, string][] = [['calendrier', 'Mes horaires de travail', '/planning/mois'], ['liste', 'Ma liste à faire', '/?ajouter=todo'], ['tenue', 'Mes vêtements', '/rituels/dressing'], ['chariot', 'Mes courses', '/cuisine/courses'], ['marmite', 'Mon menu de la semaine', '/cuisine/menu'], ['motivation', 'Ma motivation', '/rituels/motivation'], ['sparkles', 'Le bilan de ma semaine', '/bilan'], ['pousse', 'Mon jardin', '/jardin'], ['coeur', 'Mes favoris', '/profil/favoris'], ['cloche', 'Mes rappels', '/profil/notifications'], ['image', 'Changer les images', '/profil/images']];
